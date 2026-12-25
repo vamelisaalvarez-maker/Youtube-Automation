@@ -21,7 +21,7 @@ There's no subscriber or income target, because nobody can promise one.
 ## The hurdle to plan around
 From **1 February 2027**, new applicants need 1,000 subscribers plus **8,000** watch hours in 365 days (or 20 million Shorts views in 90 days) to share ad revenue. Until then it's 4,000 hours or 10 million Shorts views [P5]. A channel starting in January won't get in under the old rule. At an average view of four minutes, 8,000 hours is 120,000 long-form views.
 
-The early tier stays at 500 subscribers, three public uploads in 90 days, and 3,000 watch hours or 3 million Shorts views. It opens memberships, Super Thanks and Shopping, not ads [P4].
+The early tier stays at 500 subscribers, three public uploads in 90 days, and 3,000 watch hours or 3 million Shorts views. It opens memberships, Super Thanks and Shopping, not ads [P4]. The programme is limited to listed countries, so check that yours is on the page. Watch time from Shorts and paid promotion doesn't count towards the hours.
 
 **So the business can't depend on ads in year one.** It's built around a useful template first.
 
@@ -37,7 +37,7 @@ The early tier stays at 500 subscribers, three public uploads in 90 days, and 3,
 One long video a week (Thursday) and three Shorts (Saturday, Monday, Wednesday). If a week gets tight, drop Shorts first and never the review. Expect 8 to 12 hours a week at the start.
 
 ## Policy rules for this channel
-1. **Use your own voice.** YouTube's July 2026 clarification names AI personas giving finance advice as content that can't earn [P2].
+1. **Use your own voice.** YouTube's monetization page says channels using AI personas to give advice on finances can't monetize [P2].
 2. Every video needs its own example and its own test. Changing the numbers in the same script counts as templated content [P1].
 3. No tax, investment or legal advice for a specific country. Explain the arithmetic and send people to a professional.
 4. Say when figures are made up. Don't invent clients or testimonials.

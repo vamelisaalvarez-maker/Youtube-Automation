@@ -2,12 +2,14 @@
 
 All looked up on **25 December 2026**. "Read directly" means the page itself was loaded. "Search summary" means only a search tool's summary of the page was seen, because this workspace's network blocks the site. **Open those pages yourself before you repeat their figures in a video.**
 
-## Official YouTube and FTC pages (search summary)
+## Official YouTube and FTC pages
+
+P1 to P7 (the 154235 page), P8 and P10 were **read directly**. The TechCrunch report, the YouTube blog post, answer 17596007, P9 and P11 were seen as search summaries only.
 
 | ID | Topic | Page |
 |---|---|---|
 | P1 | Inauthentic and reused content | https://support.google.com/youtube/answer/1311392 |
-| P2 | July 2026 clarification: generic or templated videos, distressing content, AI personas on topics such as health and finance | https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ (news report) and https://support.google.com/youtube/answer/1311392 |
+| P2 | AI personas on health, legal, finance or political topics can't monetize. The page's own example: "AI-generated podcast hosts offering financial guidance" | https://support.google.com/youtube/answer/1311392. News report: https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ |
 | P3 | When AI or altered content must be disclosed | https://support.google.com/youtube/answer/14328491 |
 | P4 | Early Partner Program tier | https://support.google.com/youtube/answer/13429240 |
 | P5 | Ad revenue thresholds from 1 February 2027 | https://support.google.com/youtube/answer/12843009 and https://blog.youtube/news-and-events/youtube-partner-program-updates-2027-new-opportunities-earn/ |
@@ -15,7 +17,7 @@ All looked up on **25 December 2026**. "Read directly" means the page itself was
 | P7 | Paid promotion disclosure | https://support.google.com/youtube/answer/154235 and https://support.google.com/youtube/answer/17596007 |
 | P8 | Links in Shorts aren't clickable, related video links are | https://support.google.com/youtube/answer/13748639 |
 | P9 | Shorts can be up to three minutes | https://support.google.com/youtube/answer/15424877 |
-| P10 | Phone verification and advanced features | https://support.google.com/youtube/answer/9891124 |
+| P10 | Phone verification and advanced features. Clickable outside links (P8) and pinned comments need advanced features | https://support.google.com/youtube/answer/9891124 |
 | P11 | FTC: affiliate disclosure belongs in the video as well as the description | https://www.ftc.gov/business-guidance/resources/ftcs-endorsement-guides-what-people-are-asking |
 
 ## Competitor channels (read directly)

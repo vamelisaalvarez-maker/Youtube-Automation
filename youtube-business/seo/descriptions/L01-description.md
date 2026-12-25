@@ -1,6 +1,6 @@
 # L01 description and settings
 
-Replace anything in [YOUR …] before publishing. Update the chapter times from the finished edit.
+Replace anything in [YOUR …] before publishing. The link is clickable, and the comment can be pinned, only once your channel has advanced features (see SOP.md). Update the chapter times from the finished edit.
 
 ## Description
 If your income changes every month, how much can you pay yourself without running short? In this tutorial we build a Google Sheet that finds your level pay limit, then test it by making one client pay two months late.

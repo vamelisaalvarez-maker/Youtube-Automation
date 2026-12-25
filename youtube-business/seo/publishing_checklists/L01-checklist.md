@@ -28,6 +28,7 @@ Approved on:
 ## Upload (as Private first)
 - [ ] Title, description, tags and pinned comment pasted from the paste-ready file
 - [ ] No [YOUR …] text left, and every link opened in a private window
+- [ ] Links in the description are clickable (needs advanced features), or viewers are sent to the channel profile link
 - [ ] Chapter times match the finished edit (long videos)
 - [ ] Playlist, end screen and cards set (long videos), or related video set (Shorts)
 - [ ] Copyright and ad-suitability checks finished in Studio

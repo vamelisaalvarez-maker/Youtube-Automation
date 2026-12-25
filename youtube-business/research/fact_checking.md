@@ -29,10 +29,12 @@ Made-up inputs: opening balance $2,000, floor $1,000, tax set-aside 25%, costs $
 No statistics are quoted in these scripts. If you add one, read the original source first.
 
 ## Policy review of L01 and its Shorts (draft stage)
+Checked on 25 December 2026 against YouTube's current pages, read directly.
+
 | Question | Finding |
 |---|---|
 | Original? | Own example, own spreadsheet, own test. Not found in the titles of the 14 channels reviewed. The basic buffer idea is common, so don't claim to have invented it |
-| Templated? | S01 to S03 share one example but make three different points. S06, S09 and S11 come close to them: give those new examples or drop them |
+| Templated? | S01 to S03 share one example but make three different points, which fits YouTube's rule that the substance of each video should be "materially varied". S06, S09 and S11 come close to them: give those new examples or drop them |
 | Finance topic? | Education only. Disclaimer spoken and written. Use your own voice, not an AI persona [P2] |
 | AI disclosure? | Not needed for AI help with the script, title or thumbnail [P3]. Needed if realistic AI scenes are added |
 | Copyright? | All visuals planned as your own. Google Sheets is shown in use. Don't suggest Google endorses you |

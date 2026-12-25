@@ -2,7 +2,8 @@
 
 ## Once, before launch
 1. Decide the name (see CHANNEL_BRANDING.md) and check trademarks.
-2. Create the YouTube channel, claim the handle, verify your phone number. Verification opens intermediate features, and advanced ones need channel history or ID [P10].
+2. Create the YouTube channel, claim the handle and verify your phone number. **Then unlock advanced features** in Studio > Settings > Channel > Feature eligibility, with ID or video verification (review usually takes about 24 hours, and not everyone is offered it) or by building channel history. Until then, **the template link in your description can't be clicked and you can't pin a comment** [P8, P10].
+   If advanced features aren't ready by launch day, add the template link to your channel's profile links. YouTube lists those as clickable without that condition [P8]. Tell viewers to look there.
 3. Upload the logo and banner. Paste the About text.
 4. Upload `pay-yourself-planner.xlsx` to Google Drive, open it as a Google Sheet, and share it as "Anyone with the link: Viewer". Use an account whose name you're happy for viewers to see. Test it in a private window.
 5. Do the 30-minute comment reading in AUDIENCE_RESEARCH.md.

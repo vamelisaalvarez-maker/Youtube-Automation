@@ -1,7 +1,7 @@
 # L01 recording and editing
 
 ## Record
-1. Use **your own voice**. YouTube's July 2026 clarification names AI personas giving finance advice as a type of content that can't earn money, so a synthetic presenter is a poor choice for this topic.
+1. Use **your own voice**. YouTube doesn't allow channels that use AI personas for financial guidance to monetize, so a synthetic presenter is a poor choice for this topic. Cloning your own voice is allowed without a label, but a real recording is safer here.
 2. Record in a small room with soft furnishings, mouth 15 to 20 cm from the microphone. A phone or headset works to begin with.
 3. Read from `production/voiceovers/L01-voiceover.txt`. Change any line you wouldn't say. Record each section twice.
 4. Record the screen in OBS at 1920 × 1080 in a **clean browser profile**. Nothing personal should show: no account picture, bookmarks, file names or real client figures.

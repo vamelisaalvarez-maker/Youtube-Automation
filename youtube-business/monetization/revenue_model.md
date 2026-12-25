@@ -47,4 +47,4 @@ Replace each assumption with your measured number as soon as you have one.
 | **Needs a reputation** | Sponsorships, workshops | See `sponsorship_strategy.md` |
 | **Needs more investment** | Mini-course, bookkeeping-tool integrations | Only after the planner sells |
 
-**Shorts are for reach, not income.** Published middle RPM is $0.07 to $0.20 [S2]. At $0.10, 100,000 views is about $10.
+**Shorts are for reach, not income.** Published middle RPM is $0.07 to $0.20 [S2]. At $0.10, 100,000 views is about $10. From 1 February 2027 a channel also needs 10 million qualified Shorts views in the last 90 days to earn from Shorts at all [P5].
