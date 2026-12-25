@@ -13,7 +13,7 @@ test.afterAll(async () => { await page.close(); });
 
 test("compares niches and approves one", async () => {
   await page.goto("/niches");
-  await page.getByLabel("Educational explainers").check(); await page.getByLabel("Software and productivity").check();
+  await page.getByRole("main").getByLabel("Educational explainers").check(); await page.getByRole("main").getByLabel("Software and productivity").check();
   await page.getByRole("button", { name: "Research niches" }).click();
   await expect(page.getByRole("heading", { name: "How the score is made" })).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("main").getByText("These scores come from a built-in template")).toBeVisible();
@@ -22,7 +22,7 @@ test("compares niches and approves one", async () => {
 });
 test("generates ideas and approves one", async () => {
   await page.goto("/ideas");
-  await page.getByLabel("How many").fill("3"); await page.getByRole("button", { name: "Generate", exact: true }).click();
+  await page.getByRole("main").getByLabel("How many").fill("3"); await page.getByRole("button", { name: "Generate", exact: true }).click();
   await page.getByRole("button", { name: "Approve this idea" }).click({ timeout: 60_000 });
   await page.getByRole("link", { name: "Open script" }).click();
   await expect(page).toHaveURL(/scripts\?item=/);
@@ -41,7 +41,7 @@ test("needs a real, checked script before approval", async () => {
   await expect(page.getByRole("button", { name: "Approve script" })).toBeDisabled();
   while ((await narration.count()) > 3) await page.getByRole("button", { name: "Delete scene" }).last().click();
   const lines = ["Let us sort one messy folder together, right now.", "Pick the files you opened this week and move them to one place.", "Leave the rest alone until you need it."];
-  for (let i = 0; i < 3; i++) { await narration.nth(i).fill(lines[i]); await page.getByLabel(`Heading of scene ${i + 1}`).fill(["Start", "Sort", "Finish"][i]); await page.getByRole("textbox", { name: /^On-screen text/ }).nth(i).fill(["One messy folder", "Files from this week", "Leave the rest"][i]); }
+  for (let i = 0; i < 3; i++) { await narration.nth(i).fill(lines[i]); await page.getByRole("main").getByLabel(`Heading of scene ${i + 1}`).fill(["Start", "Sort", "Finish"][i]); await page.getByRole("textbox", { name: /^On-screen text/ }).nth(i).fill(["One messy folder", "Files from this week", "Leave the rest"][i]); }
   for (const l of ["Opening hook", "What only you can say"]) await page.getByRole("textbox", { name: l }).fill("I timed this on my own laptop, and it took nine minutes.");
   await page.getByRole("button", { name: "Save script" }).click();
   await page.getByRole("button", { name: "Check the facts" }).click();
@@ -74,7 +74,7 @@ test("makes a thumbnail and the details", async () => {
   await shot("thumbnail");
   await page.goto(`/seo?item=${id}`);
   await page.getByRole("button", { name: "Write title and description" }).click();
-  await page.getByLabel("Title", { exact: false }).first().waitFor({ timeout: 60_000 });
+  await page.getByRole("main").getByLabel("Title", { exact: false }).first().waitFor({ timeout: 60_000 });
   await page.locator('input[name="title"]').fill("Sort a messy folder in nine minutes");
   await page.locator('textarea[name="description"]').fill("Follow along and sort one messy folder. I show the order I use, what I skip, and how long each part took on my own laptop. No extra software is needed.");
   await page.locator('textarea[name="pinnedComment"]').fill("Which folder will you sort first?"); await page.locator('textarea[name="endScreen"]').fill("Another short tidy-up");
@@ -90,7 +90,7 @@ test("publishes only after an explicit approval of this version", async () => {
   await expect(page.getByRole("button", { name: "Approve for publishing" })).toBeEnabled({ timeout: 60_000 });
   await page.getByRole("button", { name: "Approve for publishing" }).click();
   await expect(page.getByRole("main").getByText("Confirm that you have read the points")).toBeVisible();
-  await page.getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
+  await page.getByRole("main").getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
   await expect(page.getByRole("heading", { name: "Approved" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Upload to YouTube" })).toBeDisabled();
   await page.getByRole("button", { name: "Practice run" }).click();
@@ -103,10 +103,10 @@ test("publishes only after an explicit approval of this version", async () => {
   await page.goto(`/seo?item=${id}`); await page.locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
   expect((await page.request.get(`/api/export/${id}?channel=${channel}`)).status()).toBe(400);
   await page.goto(`/publishing?item=${id}`); await page.getByRole("button", { name: "Run the check" }).click(); await expect(page.getByRole("button", { name: "Approve for publishing" })).toBeEnabled({ timeout: 60_000 });
-  await page.getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
-  await page.getByLabel("Then paste the YouTube link").fill("https://example.com/video"); await page.getByRole("button", { name: "Mark as published" }).click();
+  await page.getByRole("main").getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
+  await page.getByRole("main").getByLabel("Then paste the YouTube link").fill("https://example.com/video"); await page.getByRole("button", { name: "Mark as published" }).click();
   await expect(page.getByRole("main").getByText("Paste the video's YouTube link")).toBeVisible();
-  await page.getByLabel("Then paste the YouTube link").fill("https://youtu.be/abcdefghijk"); await page.getByRole("button", { name: "Mark as published" }).click();
+  await page.getByRole("main").getByLabel("Then paste the YouTube link").fill("https://youtu.be/abcdefghijk"); await page.getByRole("button", { name: "Mark as published" }).click();
   await expect(page.getByRole("main").getByText("Uploaded by hand")).toBeVisible();
   await page.goto("/automation?log=published"); await expect(page.getByRole("main").getByText("as published by hand").first()).toBeVisible();
 });
