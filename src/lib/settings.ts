@@ -1,0 +1,47 @@
+import { eq } from "drizzle-orm";
+import { z } from "zod";
+import { db, schema } from "@/db";
+
+/** Every adjustable assumption lives here, editable under Settings. */
+export const settingsSchema = z.object({
+  llmModel: z.string().min(1).default("claude-opus-5-6"),
+  llmEffort: z.enum(["low", "medium", "high"]).default("medium"),
+  webResearch: z.boolean().default(true),
+  imageModel: z.string().min(1).default("gpt-image-2.6-flare"),
+  voiceModel: z.string().min(1).default("eleven_multilingual_v2"),
+  allowSimulated: z.boolean().default(true),
+  searchDailyLimit: z.coerce.number().int().min(1).default(100),
+  uploadDailyLimit: z.coerce.number().int().min(1).default(100),
+  unitDailyLimit: z.coerce.number().int().min(1).default(10_000),
+  shortsMaxSeconds: z.coerce.number().int().min(15).max(180).default(180),
+  policyMaxAgeDays: z.coerce.number().int().min(1).default(30),
+  similarityWarnPct: z.coerce.number().int().min(10).max(100).default(60),
+  minVideosForInsight: z.coerce.number().int().min(2).default(3),
+  sponsorCpmLow: z.coerce.number().min(0).default(10),
+  sponsorCpmHigh: z.coerce.number().min(0).default(30),
+  weights: z.record(z.string(), z.coerce.number().min(0).max(10)).default({
+    demand: 3, trend: 1, competition: 2, gaps: 2, intent: 2, advertiser: 1, rpm: 1,
+    affiliate: 2, sponsorship: 1, products: 1, ease: 2, sustainability: 2,
+  }),
+  // YPP thresholds, checked against support.google.com/youtube/answer/72851 and /13429240 on 2026-12-25.
+  ypp: z.object({
+    expandedSubs: z.coerce.number().default(500), expandedUploads: z.coerce.number().default(3),
+    expandedHours: z.coerce.number().default(3000), expandedShorts: z.coerce.number().default(3_000_000),
+    fullSubs: z.coerce.number().default(1000), fullHours: z.coerce.number().default(4000),
+    fullShorts: z.coerce.number().default(10_000_000), verifiedOn: z.string().default("2026-12-25"),
+  }).prefault({}),
+  fxToUsd: z.record(z.string(), z.coerce.number().positive()).default({ USD: 1 }),
+  fxUpdatedAt: z.string().default(""),
+});
+export type AppSettings = z.infer<typeof settingsSchema>;
+
+export async function getSettings(): Promise<AppSettings> {
+  const [row] = await db.select().from(schema.settings).where(eq(schema.settings.key, "app"));
+  return settingsSchema.parse(row?.value ?? {});
+}
+export async function saveSettings(patch: Partial<Record<keyof AppSettings, unknown>>) {
+  const value = settingsSchema.parse({ ...(await getSettings()), ...patch });
+  await db.insert(schema.settings).values({ key: "app", value })
+    .onConflictDoUpdate({ target: schema.settings.key, set: { value, updatedAt: new Date() } });
+  return value;
+}
