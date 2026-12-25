@@ -1,0 +1,99 @@
+1
+00:00:00,000 --> 00:00:01,875
+One client paid two months
+
+2
+00:00:01,875 --> 00:00:02,275
+late.
+
+3
+00:00:02,275 --> 00:00:03,775
+Nothing was cancelled, and
+
+4
+00:00:03,775 --> 00:00:05,650
+it still took five hundred
+
+5
+00:00:05,650 --> 00:00:07,525
+dollars a month off what
+
+6
+00:00:07,525 --> 00:00:09,025
+this freelancer could pay
+
+7
+00:00:09,025 --> 00:00:09,425
+themselves.
+
+8
+00:00:09,975 --> 00:00:11,850
+In this example, the most
+
+9
+00:00:11,850 --> 00:00:13,350
+they could pay themselves
+
+10
+00:00:13,350 --> 00:00:15,225
+was two thousand two hundred
+
+11
+00:00:15,225 --> 00:00:16,725
+and thirty-four a month.
+
+12
+00:00:16,725 --> 00:00:18,600
+Then a three thousand dollar
+
+13
+00:00:18,600 --> 00:00:20,475
+invoice slid from March to
+
+14
+00:00:20,475 --> 00:00:20,875
+May.
+
+15
+00:00:20,875 --> 00:00:22,000
+Same yearly income.
+
+16
+00:00:22,000 --> 00:00:23,875
+But to get through April,
+
+17
+00:00:23,875 --> 00:00:25,750
+the limit dropped to one
+
+18
+00:00:25,750 --> 00:00:27,250
+thousand seven hundred and
+
+19
+00:00:27,250 --> 00:00:27,650
+thirty-one.
+
+20
+00:00:28,200 --> 00:00:30,075
+Try it with your own
+
+21
+00:00:30,075 --> 00:00:30,475
+numbers.
+
+22
+00:00:30,475 --> 00:00:31,975
+Take your biggest invoice,
+
+23
+00:00:31,975 --> 00:00:33,850
+move it two months later,
+
+24
+00:00:33,850 --> 00:00:35,725
+and see whether you'd still
+
+25
+00:00:35,725 --> 00:00:36,475
+get paid.

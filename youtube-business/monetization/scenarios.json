@@ -1,0 +1,50 @@
+{
+  "_note": "Assumptions, not predictions. Change them, then run: python3 tools/studio.py forecast",
+  "scenarios": {
+    "Conservative": {
+      "monetized_views": 0,
+      "rpm": 2.0,
+      "qualified_clicks": 60,
+      "affiliate_conversion": 0,
+      "commission": 20,
+      "qualified_visitors": 120,
+      "product_conversion": 0,
+      "price": 19,
+      "platform_fee_rate": 0.1,
+      "platform_fee_fixed": 0.5,
+      "sponsorship": 0,
+      "services": 0,
+      "costs": 60
+    },
+    "Moderate": {
+      "monetized_views": 0,
+      "rpm": 2.3,
+      "qualified_clicks": 600,
+      "affiliate_conversion": 0.015,
+      "commission": 25,
+      "qualified_visitors": 1200,
+      "product_conversion": 0.015,
+      "price": 19,
+      "platform_fee_rate": 0.1,
+      "platform_fee_fixed": 0.5,
+      "sponsorship": 0,
+      "services": 240,
+      "costs": 150
+    },
+    "Optimistic": {
+      "monetized_views": 130000,
+      "rpm": 4.0,
+      "qualified_clicks": 3750,
+      "affiliate_conversion": 0.02,
+      "commission": 30,
+      "qualified_visitors": 7500,
+      "product_conversion": 0.02,
+      "price": 19,
+      "platform_fee_rate": 0.1,
+      "platform_fee_fixed": 0.5,
+      "sponsorship": 300,
+      "services": 900,
+      "costs": 400
+    }
+  }
+}

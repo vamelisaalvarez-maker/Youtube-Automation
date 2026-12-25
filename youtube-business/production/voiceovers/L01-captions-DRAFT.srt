@@ -1,0 +1,510 @@
+1
+00:00:00,000 --> 00:00:05,379
+This business has two thousand three hundred
+and fifty dollars available in an
+
+2
+00:00:05,379 --> 00:00:06,207
+average month.
+
+3
+00:00:06,207 --> 00:00:09,517
+So the owner takes exactly
+that, every month.
+
+4
+00:00:09,517 --> 00:00:13,655
+By August there are seventy-five
+dollars left in the account.
+
+5
+00:00:13,655 --> 00:00:15,310
+The average was right.
+
+6
+00:00:15,310 --> 00:00:17,379
+The plan still nearly failed.
+
+7
+00:00:17,379 --> 00:00:24,000
+I'll show you why, and then we'll build a
+sheet that finds a number that holds.
+
+8
+00:00:24,600 --> 00:00:30,807
+By the end you'll have one number: the most
+you could pay yourself every month
+
+9
+00:00:30,807 --> 00:00:34,531
+without the account dropping
+below a line you choose.
+
+10
+00:00:34,531 --> 00:00:39,910
+Then we'll make one client pay late
+and see what happens to it.
+
+11
+00:00:39,910 --> 00:00:44,462
+Every figure here is made up, so
+you can follow along.
+
+12
+00:00:44,462 --> 00:00:48,600
+The template is linked in the
+description, and it's free.
+
+13
+00:00:48,600 --> 00:00:51,497
+This is about planning, not tax advice.
+
+14
+00:00:51,497 --> 00:00:55,634
+Your tax rate and rules
+depend on where you live.
+
+15
+00:00:56,234 --> 00:00:59,131
+Start with twelve months down the side.
+
+16
+00:00:59,131 --> 00:01:04,510
+In the next column goes the money that
+actually arrives in each month.
+
+17
+00:01:04,510 --> 00:01:07,821
+The date on the invoice
+doesn't matter here.
+
+18
+00:01:07,821 --> 00:01:09,890
+The day it lands does.
+
+19
+00:01:09,890 --> 00:01:12,786
+January brings in four
+thousand two hundred.
+
+20
+00:01:12,786 --> 00:01:15,683
+Take off three hundred for business costs.
+
+21
+00:01:15,683 --> 00:01:18,579
+Then take off a share for tax.
+
+22
+00:01:18,579 --> 00:01:23,959
+I'm using twenty-five percent because it
+makes the example easy, so please don't
+
+23
+00:01:23,959 --> 00:01:24,786
+copy it.
+
+24
+00:01:24,786 --> 00:01:27,269
+Use the rate that fits you.
+
+25
+00:01:27,269 --> 00:01:33,062
+That leaves two thousand eight hundred and
+fifty that January can really give you.
+
+26
+00:01:33,062 --> 00:01:35,545
+Do the same for each month.
+
+27
+00:01:35,545 --> 00:01:37,614
+Now look down the column.
+
+28
+00:01:37,614 --> 00:01:41,752
+The best month has four thousand
+nine hundred and fifty.
+
+29
+00:01:41,752 --> 00:01:44,648
+The worst has three hundred
+and seventy-five.
+
+30
+00:01:44,648 --> 00:01:47,131
+Same person, same work, same year.
+
+31
+00:01:47,731 --> 00:01:52,283
+There are two common ways to
+turn that column into pay.
+
+32
+00:01:52,283 --> 00:01:55,179
+The first is to take the average.
+
+33
+00:01:55,179 --> 00:02:01,800
+Add up the year, divide by twelve, and you get
+two thousand three hundred and fifty.
+
+34
+00:02:01,800 --> 00:02:05,938
+The account starts the year
+with two thousand in it.
+
+35
+00:02:05,938 --> 00:02:09,248
+Say you never want it under one thousand.
+
+36
+00:02:09,248 --> 00:02:10,490
+That's your floor.
+
+37
+00:02:10,490 --> 00:02:17,524
+Pay the average, and the balance goes under the
+floor in April, in May, and again in
+
+38
+00:02:17,524 --> 00:02:20,007
+August, when it hits seventy-five dollars.
+
+39
+00:02:20,007 --> 00:02:24,145
+The second rule is to live on
+your lowest month.
+
+40
+00:02:24,145 --> 00:02:26,628
+That's three hundred and
+seventy-five dollars.
+
+41
+00:02:26,628 --> 00:02:30,352
+It's safe, and it's no help with the rent.
+
+42
+00:02:30,352 --> 00:02:35,317
+By December this account would hold
+twenty-five thousand seven hundred dollars that
+
+43
+00:02:35,317 --> 00:02:36,972
+you never paid yourself.
+
+44
+00:02:36,972 --> 00:02:42,352
+So one rule cuts it too close, and
+the other one starves you.
+
+45
+00:02:42,352 --> 00:02:47,317
+The number we want sits between
+them, and we can calculate it.
+
+46
+00:02:47,917 --> 00:02:50,400
+Here's the part the average hides.
+
+47
+00:02:50,400 --> 00:02:53,297
+It tells you how much came in.
+
+48
+00:02:53,297 --> 00:02:55,366
+It says nothing about when.
+
+49
+00:02:55,366 --> 00:03:01,159
+Put the strong months first, and the average
+works, because you've built a cushion
+
+50
+00:03:01,159 --> 00:03:03,228
+before the weak months arrive.
+
+51
+00:03:03,228 --> 00:03:08,193
+Put the weak months first, and the same
+average empties the account.
+
+52
+00:03:08,193 --> 00:03:09,848
+The total hasn't changed.
+
+53
+00:03:09,848 --> 00:03:11,503
+Only the order has.
+
+54
+00:03:11,503 --> 00:03:14,814
+So we need to ask a better question.
+
+55
+00:03:14,814 --> 00:03:21,021
+At every point in the year, how much
+could I have taken out so far?
+
+56
+00:03:21,621 --> 00:03:23,276
+Add a running total.
+
+57
+00:03:23,276 --> 00:03:28,241
+In F ten, type equals sum, E
+dollar ten, colon, E ten.
+
+58
+00:03:28,241 --> 00:03:35,276
+The dollar sign pins the first row, so when you
+fill down, each month adds itself to
+
+59
+00:03:35,276 --> 00:03:36,517
+everything before it.
+
+60
+00:03:36,517 --> 00:03:39,828
+Next comes the column that does the work.
+
+61
+00:03:39,828 --> 00:03:44,793
+Take your opening balance, subtract your
+floor, and add the running total.
+
+62
+00:03:44,793 --> 00:03:49,345
+That's all the money you could
+have used by that month.
+
+63
+00:03:49,345 --> 00:03:53,483
+Now divide it by the number
+of months so far.
+
+64
+00:03:53,483 --> 00:03:57,621
+For January that gives three
+thousand eight hundred and fifty.
+
+65
+00:03:57,621 --> 00:04:02,172
+By April, it's down to two thousand
+two hundred and ninety-four.
+
+66
+00:04:02,172 --> 00:04:08,793
+Each row answers one question: if I paid
+myself the same amount every month up to
+
+67
+00:04:08,793 --> 00:04:11,276
+here, how high could it go?
+
+68
+00:04:11,276 --> 00:04:18,310
+The year is only as strong as its tightest
+point, so we want the smallest number in
+
+69
+00:04:18,310 --> 00:04:19,138
+that column.
+
+70
+00:04:19,138 --> 00:04:23,276
+That's August, at two thousand two
+hundred and thirty-four dollars.
+
+71
+00:04:23,276 --> 00:04:24,517
+Now test it.
+
+72
+00:04:24,517 --> 00:04:30,724
+Put two thousand two hundred and thirty-four
+in the pay box, and the lowest balance
+
+73
+00:04:30,724 --> 00:04:33,621
+all year is just over one thousand.
+
+74
+00:04:33,621 --> 00:04:34,862
+The floor holds.
+
+75
+00:04:34,862 --> 00:04:36,931
+Compare that with the average.
+
+76
+00:04:36,931 --> 00:04:41,069
+The difference is a hundred and
+sixteen dollars a month.
+
+77
+00:04:41,069 --> 00:04:46,448
+That small gap is what separates holding your
+floor from having seventy-five dollars
+
+78
+00:04:46,448 --> 00:04:46,862
+left.
+
+79
+00:04:47,462 --> 00:04:51,186
+So far, we've assumed that
+everybody pays on time.
+
+80
+00:04:51,186 --> 00:04:52,428
+Let's break that.
+
+81
+00:04:52,428 --> 00:04:57,393
+In March, three thousand dollars of the
+income comes from one invoice.
+
+82
+00:04:57,393 --> 00:05:00,290
+Suppose that client pays in May instead.
+
+83
+00:05:00,290 --> 00:05:05,255
+Nobody has cancelled anything, and the
+year's total is exactly the same.
+
+84
+00:05:05,255 --> 00:05:10,634
+Keep paying yourself two thousand two hundred
+and thirty-four, and April ends about
+
+85
+00:05:10,634 --> 00:05:12,290
+one thousand dollars overdrawn.
+
+86
+00:05:12,290 --> 00:05:18,910
+To get through that delay and keep your floor,
+the most you could have paid yourself
+
+87
+00:05:18,910 --> 00:05:21,807
+is one thousand seven
+hundred and thirty-one.
+
+88
+00:05:21,807 --> 00:05:28,014
+One late payment, two months late, took about
+five hundred dollars a month off the
+
+89
+00:05:28,014 --> 00:05:28,428
+limit.
+
+90
+00:05:28,428 --> 00:05:31,324
+That's why I'd look at both numbers.
+
+91
+00:05:31,324 --> 00:05:35,462
+The first is your limit if
+things go to plan.
+
+92
+00:05:35,462 --> 00:05:40,014
+The second is your limit if your
+biggest invoice is late.
+
+93
+00:05:40,014 --> 00:05:45,393
+If you can live on the second one,
+a late client is annoying.
+
+94
+00:05:45,393 --> 00:05:52,428
+If you can't, you know what to work on: a
+deposit, a shorter payment term, or a
+
+95
+00:05:52,428 --> 00:05:53,255
+bigger cushion.
+
+96
+00:05:53,855 --> 00:05:55,924
+There are limits to this.
+
+97
+00:05:55,924 --> 00:05:59,234
+The sheet only knows what you type in.
+
+98
+00:05:59,234 --> 00:06:05,028
+If you add work that isn't agreed yet,
+the number will be too high.
+
+99
+00:06:05,028 --> 00:06:09,993
+If you forget a yearly bill,
+it'll be too high as well.
+
+100
+00:06:09,993 --> 00:06:14,959
+And next year won't arrive in the
+same order as last year.
+
+101
+00:06:14,959 --> 00:06:20,752
+So use the income you reasonably expect,
+leave out the maybes, and replace the
+
+102
+00:06:20,752 --> 00:06:24,890
+guesses with real figures at
+the end of each month.
+
+103
+00:06:24,890 --> 00:06:29,441
+It takes about ten minutes, and
+the limit moves with you.
+
+104
+00:06:30,041 --> 00:06:32,110
+Here's what to do today.
+
+105
+00:06:32,110 --> 00:06:35,007
+Open the template and make a copy.
+
+106
+00:06:35,007 --> 00:06:39,559
+Enter your balance, choose your
+floor, and fill in twelve months.
+
+107
+00:06:39,559 --> 00:06:44,938
+Then move your biggest invoice two months
+later, and write down both numbers.
+
+108
+00:06:44,938 --> 00:06:49,490
+If one number surprises you, tell
+me which month caused it.
+
+109
+00:06:49,490 --> 00:06:52,386
+You don't need to share the amounts.
+
+110
+00:06:52,386 --> 00:06:59,007
+And if late payments are your problem, the
+next video works out what a slow client
+
+111
+00:06:59,007 --> 00:07:00,248
+really costs you.
+
+112
+00:07:00,248 --> 00:07:01,903
+I'll see you there.

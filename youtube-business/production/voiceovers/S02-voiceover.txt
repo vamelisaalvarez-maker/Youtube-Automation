@@ -1,0 +1,13 @@
+S02: read-aloud script. Edit the source in scripts/, not this file.
+
+[0:00] 1. Opening
+
+One client paid two months late. Nothing was cancelled, and it still took five hundred dollars a month off what this freelancer could pay themselves.
+
+[0:09] 2. The numbers
+
+In this example, the most they could pay themselves was two thousand two hundred and thirty-four a month. Then a three thousand dollar invoice slid from March to May. Same yearly income. But to get through April, the limit dropped to one thousand seven hundred and thirty-one.
+
+[0:28] 3. Ending
+
+Try it with your own numbers. Take your biggest invoice, move it two months later, and see whether you'd still get paid.
