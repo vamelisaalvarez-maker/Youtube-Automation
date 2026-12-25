@@ -11,9 +11,9 @@ test("records money, an affiliate link and a sponsor", async ({ page }) => {
   await page.goto("/affiliates"); await page.getByRole("button", { name: "Add link" }).click();
   const d = page.locator("dialog[open]"); await d.getByRole("textbox", { name: "Program", exact: true }).fill("Example"); await d.getByRole("textbox", { name: "Product", exact: true }).fill("Label maker"); await d.getByLabel("Your affiliate link").fill("https://example.com/buy?tag=me"); await d.getByRole("button", { name: "Save link" }).click();
   await expect(d.getByText("Saved")).toBeVisible(); await page.keyboard.press("Escape");
-  const link = await page.getByText(/localhost:3100\/go\//).innerText(), r = await page.request.get(link, { maxRedirects: 0, headers: { "user-agent": "Mozilla/5.0" } });
+  const link = await page.getByRole("main").getByText(/localhost:3100\/go\//).innerText(), r = await page.request.get(link, { maxRedirects: 0, headers: { "user-agent": "Mozilla/5.0" } });
   expect(r.status()).toBe(302); expect(r.headers().location).toBe("https://example.com/buy?tag=me");
-  await page.reload(); await expect(page.getByText("clicks, 30 days").locator("..")).toContainText("1");
+  await page.reload(); await expect(page.getByRole("main").getByText("clicks, 30 days").locator("..")).toContainText("1");
   await page.goto("/sponsors"); await page.getByRole("button", { name: "Add sponsor" }).click(); await page.locator("dialog[open]").getByLabel("Brand").fill("Example Pens"); await page.locator("dialog[open]").getByRole("button", { name: "Add", exact: true }).click(); await page.keyboard.press("Escape");
   await page.getByLabel("Stage").selectOption("contacted"); await page.getByRole("button", { name: "Save sponsor" }).click(); await expect(page.getByRole("region", { name: "Contacted" }).getByText("Example Pens")).toBeVisible();
 });
@@ -23,17 +23,17 @@ test("takes a message through a public offer page", async ({ page, browser }) =>
   const href = (await page.getByRole("link", { name: "View page" }).getAttribute("href"))!, p = await (await browser.newContext()).newPage();
   await p.goto(href); await p.getByLabel("Name").fill("Visitor"); await p.getByLabel("Email").fill("visitor@example.com"); await p.getByRole("button", { name: "Send" }).click(); await expect(p.getByText("Tick the box")).toBeVisible();
   await p.getByLabel(/may use these details/).check(); await p.getByRole("button", { name: "Send" }).click(); await expect(p.getByText("Your message was sent")).toBeVisible(); await p.context().close();
-  await page.reload(); await expect(page.getByText("visitor@example.com").first()).toBeVisible();
+  await page.reload(); await expect(page.getByRole("main").getByText("visitor@example.com").first()).toBeVisible();
 });
 test("plans the launch and runs a schedule", async ({ page }) => {
-  await page.goto("/launch"); await page.getByRole("button", { name: "Make the plan" }).click(); await page.getByRole("button", { name: "Done", exact: true }).first().click(); await expect(page.getByText(/^1 of \d+ done$/)).toBeVisible();
-  await page.goto("/automation"); await expect(page.getByText("worker isn't running")).toHaveCount(0);
+  await page.goto("/launch"); await page.getByRole("button", { name: "Make the plan" }).click(); await page.getByRole("button", { name: "Done", exact: true }).first().click(); await expect(page.getByRole("main").getByText(/^1 of \d+ done$/)).toBeVisible();
+  await page.goto("/automation"); await expect(page.getByRole("main").getByText("worker isn't running")).toHaveCount(0);
   const row = page.locator("li", { has: page.getByRole("heading", { name: "Production reminders" }) }); await row.getByLabel("Time zone").selectOption("Asia/Manila"); await row.getByLabel("On", { exact: true }).check(); await row.getByRole("button", { name: "Save" }).click(); await expect(row.getByText(/^Next/)).toBeVisible();
 });
 test("saves the app's assumptions", async ({ page }) => {
-  await page.goto("/settings"); await expect(page.getByText("AI writing this month:").first()).toBeVisible();
-  await page.getByText("App settings and assumptions").click();
+  await page.goto("/settings"); await expect(page.getByRole("main").getByText("AI writing this month:")).toBeVisible();
+  await page.getByRole("main").getByText("App settings and assumptions").click();
   await page.getByLabel("AI price, output").fill("21.5"); await page.getByRole("button", { name: "Save app settings" }).click();
-  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
-  await page.reload(); await page.getByText("App settings and assumptions").click(); await expect(page.getByLabel("AI price, output")).toHaveValue("21.5");
+  await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
+  await page.reload(); await page.getByRole("main").getByText("App settings and assumptions").click(); await expect(page.getByLabel("AI price, output")).toHaveValue("21.5");
 });

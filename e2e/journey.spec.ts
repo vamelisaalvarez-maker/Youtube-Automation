@@ -16,7 +16,7 @@ test("compares niches and approves one", async () => {
   await page.getByLabel("Educational explainers").check(); await page.getByLabel("Software and productivity").check();
   await page.getByRole("button", { name: "Research niches" }).click();
   await expect(page.getByRole("heading", { name: "How the score is made" })).toBeVisible({ timeout: 60_000 });
-  await expect(page.getByText("These scores come from a built-in template")).toBeVisible();
+  await expect(page.getByRole("main").getByText("These scores come from a built-in template")).toBeVisible();
   await page.getByRole("button", { name: "Approve this niche" }).click();
   await expect(page.getByRole("button", { name: "Draft channel strategy" })).toBeVisible();
 });
@@ -45,7 +45,7 @@ test("needs a real, checked script before approval", async () => {
   for (const l of ["Opening hook", "What only you can say"]) await page.getByRole("textbox", { name: l }).fill("I timed this on my own laptop, and it took nine minutes.");
   await page.getByRole("button", { name: "Save script" }).click();
   await page.getByRole("button", { name: "Check the facts" }).click();
-  await expect(page.getByText("Not done for this version")).toHaveCount(0, { timeout: 60_000 }); await settled();
+  await expect(page.getByRole("main").getByText("Not done for this version")).toHaveCount(0, { timeout: 60_000 }); await settled();
   while (await page.getByRole("button", { name: "I checked this" }).count()) { const n = await page.getByRole("button", { name: "I checked this" }).count(); await page.getByRole("button", { name: "I checked this" }).first().click(); await expect(page.getByRole("button", { name: "I checked this" })).toHaveCount(n - 1); }
   await shot("script");
   await page.getByRole("button", { name: "Approve script" }).click();
@@ -79,7 +79,7 @@ test("makes a thumbnail and the details", async () => {
   await page.locator('textarea[name="description"]').fill("Follow along and sort one messy folder. I show the order I use, what I skip, and how long each part took on my own laptop. No extra software is needed.");
   await page.locator('textarea[name="pinnedComment"]').fill("Which folder will you sort first?"); await page.locator('textarea[name="endScreen"]').fill("Another short tidy-up");
   await page.getByRole("button", { name: "Save details" }).click();
-  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
 });
 test("publishes only after an explicit approval of this version", async () => {
   const id = itemId(); await page.goto(`/publishing?item=${id}`);
@@ -89,26 +89,26 @@ test("publishes only after an explicit approval of this version", async () => {
   await page.getByRole("button", { name: "Run the check" }).click();
   await expect(page.getByRole("button", { name: "Approve for publishing" })).toBeEnabled({ timeout: 60_000 });
   await page.getByRole("button", { name: "Approve for publishing" }).click();
-  await expect(page.getByText("Confirm that you have read the points")).toBeVisible();
+  await expect(page.getByRole("main").getByText("Confirm that you have read the points")).toBeVisible();
   await page.getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
   await expect(page.getByRole("heading", { name: "Approved" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Upload to YouTube" })).toBeDisabled();
   await page.getByRole("button", { name: "Practice run" }).click();
-  await expect(page.getByText("Nothing was sent to YouTube, and")).toBeVisible();
+  await expect(page.getByRole("main").getByText("Nothing was sent to YouTube, and")).toBeVisible();
   await shot("publishing");
   const zip = await page.request.get(`/api/export/${id}?channel=${channel}`);
   expect(zip.status()).toBe(200); expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
 
   // Any later change voids the approval.
-  await page.goto(`/seo?item=${id}`); await page.locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await page.goto(`/seo?item=${id}`); await page.locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
   expect((await page.request.get(`/api/export/${id}?channel=${channel}`)).status()).toBe(400);
   await page.goto(`/publishing?item=${id}`); await page.getByRole("button", { name: "Run the check" }).click(); await expect(page.getByRole("button", { name: "Approve for publishing" })).toBeEnabled({ timeout: 60_000 });
   await page.getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
   await page.getByLabel("Then paste the YouTube link").fill("https://example.com/video"); await page.getByRole("button", { name: "Mark as published" }).click();
-  await expect(page.getByText("Paste the video's YouTube link")).toBeVisible();
+  await expect(page.getByRole("main").getByText("Paste the video's YouTube link")).toBeVisible();
   await page.getByLabel("Then paste the YouTube link").fill("https://youtu.be/abcdefghijk"); await page.getByRole("button", { name: "Mark as published" }).click();
-  await expect(page.getByText("Uploaded by hand")).toBeVisible();
-  await page.goto("/automation?log=published"); await expect(page.getByText("as published by hand").first()).toBeVisible();
+  await expect(page.getByRole("main").getByText("Uploaded by hand")).toBeVisible();
+  await page.goto("/automation?log=published"); await expect(page.getByRole("main").getByText("as published by hand").first()).toBeVisible();
 });
 test("keeps editors away from publishing, and visitors away from data", async ({ browser }) => {
   await page.goto("/settings"); await page.getByRole("button", { name: "Add person" }).click();
