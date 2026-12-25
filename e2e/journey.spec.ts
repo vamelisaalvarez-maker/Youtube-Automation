@@ -5,6 +5,7 @@ import { PASSWORD, STATE } from "./helpers";
 test.describe.configure({ mode: "serial" });
 let page: Page;
 const settled = (p = page) => expect(p.locator('form[aria-busy="true"]')).toHaveCount(0, { timeout: 90_000 });
+const shot = (name: string) => page.screenshot({ path: `e2e/.shots/filled-${name}.png`, fullPage: true });
 const itemId = () => new URL(page.url()).searchParams.get("item")!;
 
 test.beforeAll(async ({ browser }) => { page = await browser.newPage({ storageState: STATE }); page.on("dialog", (d) => void d.accept()); });
@@ -46,6 +47,7 @@ test("needs a real, checked script before approval", async () => {
   await page.getByRole("button", { name: "Check the facts" }).click();
   await expect(page.getByText("Not done for this version")).toHaveCount(0, { timeout: 60_000 }); await settled();
   while (await page.getByRole("button", { name: "I checked this" }).count()) { const n = await page.getByRole("button", { name: "I checked this" }).count(); await page.getByRole("button", { name: "I checked this" }).first().click(); await expect(page.getByRole("button", { name: "I checked this" })).toHaveCount(n - 1); }
+  await shot("script");
   await page.getByRole("button", { name: "Approve script" }).click();
   await page.getByRole("link", { name: "Make the video" }).click();
 });
@@ -61,6 +63,7 @@ test("uploads a visual with stated rights and renders the video", async () => {
   await expect(video).toBeVisible({ timeout: 100_000 });
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.duration)).toBeGreaterThan(5);
   await expect.poll(async () => (await page.request.get((await video.getAttribute("src"))!, { headers: { range: "bytes=0-99" } })).status()).toBe(206);
+  await shot("production");
 });
 test("makes a thumbnail and the details", async () => {
   const id = itemId();
@@ -68,6 +71,7 @@ test("makes a thumbnail and the details", async () => {
   await page.getByRole("textbox", { name: "Headline" }).fill("Nine minute tidy"); await page.getByRole("button", { name: "Make thumbnail" }).click();
   await page.getByRole("button", { name: "Choose this one" }).first().click();
   await expect(page.getByRole("heading", { name: "How it looks to viewers" })).toBeVisible();
+  await shot("thumbnail");
   await page.goto(`/seo?item=${id}`);
   await page.getByRole("button", { name: "Write title and description" }).click();
   await page.getByLabel("Title", { exact: false }).first().waitFor({ timeout: 60_000 });
@@ -91,6 +95,7 @@ test("publishes only after an explicit approval of this version", async () => {
   await expect(page.getByRole("button", { name: "Upload to YouTube" })).toBeDisabled();
   await page.getByRole("button", { name: "Practice run" }).click();
   await expect(page.getByText("Nothing was sent to YouTube, and")).toBeVisible();
+  await shot("publishing");
   const zip = await page.request.get(`/api/export/${id}?channel=${channel}`);
   expect(zip.status()).toBe(200); expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
 

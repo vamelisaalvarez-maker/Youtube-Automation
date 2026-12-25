@@ -30,3 +30,10 @@ test("plans the launch and runs a schedule", async ({ page }) => {
   await page.goto("/automation"); await expect(page.getByText("worker isn't running")).toHaveCount(0);
   const row = page.locator("li", { has: page.getByRole("heading", { name: "Production reminders" }) }); await row.getByLabel("Time zone").selectOption("Asia/Manila"); await row.getByLabel("On", { exact: true }).check(); await row.getByRole("button", { name: "Save" }).click(); await expect(row.getByText(/^Next/)).toBeVisible();
 });
+test("saves the app's assumptions", async ({ page }) => {
+  await page.goto("/settings"); await expect(page.getByText("AI writing this month:").first()).toBeVisible();
+  await page.getByText("App settings and assumptions").click();
+  await page.getByLabel("AI price, output").fill("21.5"); await page.getByRole("button", { name: "Save app settings" }).click();
+  await expect(page.getByText("Saved", { exact: true })).toBeVisible();
+  await page.reload(); await page.getByText("App settings and assumptions").click(); await expect(page.getByLabel("AI price, output")).toHaveValue("21.5");
+});

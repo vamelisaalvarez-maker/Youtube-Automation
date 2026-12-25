@@ -59,7 +59,7 @@ function Toast({ job, close }: { job: JobView; close: () => void }) {
   useEffect(() => { ref.current = close; });
   useEffect(() => { if (bad) return; const t = setTimeout(() => ref.current(), 8000); return () => clearTimeout(t); }, [bad]);
   return (
-    <div className="glass flex items-start gap-2.5 rounded-lg border border-line p-3 text-sm shadow-xl">
+    <div className="bg-raised flex items-start gap-2.5 rounded-lg border border-line p-3 text-sm shadow-xl">
       {bad ? <CircleAlert className="mt-0.5 size-4 flex-none text-bad" /> : <CircleCheck className="mt-0.5 size-4 flex-none text-live" />}
       <div className="min-w-0 flex-1"><div className="font-semibold">{job.name} {job.type && (bad ? "failed" : "finished")}</div><div className="break-words text-muted">{bad ? job.error : job.result}</div></div>
       <button type="button" onClick={close} aria-label="Dismiss" className="text-muted hover:text-ink"><X className="size-4" /></button>

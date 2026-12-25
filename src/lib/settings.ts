@@ -17,6 +17,9 @@ export const settingsSchema = z.object({
   policyMaxAgeDays: z.coerce.number().int().min(1).default(30),
   similarityWarnPct: z.coerce.number().int().min(10).max(100).default(60),
   minVideosForInsight: z.coerce.number().int().min(2).default(3),
+  // USD for a million tokens, list price of the default model on 2026-12-10. Change them with the model.
+  llmInputPrice: z.coerce.number().min(0).default(4),
+  llmOutputPrice: z.coerce.number().min(0).default(20),
   sponsorCpmLow: z.coerce.number().min(0).default(10),
   sponsorCpmHigh: z.coerce.number().min(0).default(30),
   weights: z.record(z.string(), z.coerce.number().min(0).max(10)).default({

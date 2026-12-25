@@ -20,7 +20,8 @@
     "e2e": "playwright test",
     "dev:all": "node scripts/start-all.mjs dev",
     "start:all": "node scripts/start-all.mjs start",
-    "user:password": "tsx --env-file-if-exists=.env scripts/reset-password.ts"
+    "user:password": "tsx --env-file-if-exists=.env scripts/reset-password.ts",
+    "backup": "bash scripts/backup.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

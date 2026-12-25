@@ -1,4 +1,5 @@
 import { and, eq } from "drizzle-orm";
+import { aiUsage } from "@/services/health";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { db, schema } from "@/db";
@@ -182,6 +183,9 @@ describe("adapters, against recorded shapes", () => {
     expect(await ask()).toEqual({ data: { a: 7 }, provenance: "live" });
     const body = JSON.parse(String(calls[0].init.body));
     expect(body).toMatchObject({ stream: true, fallbacks: "default", output_config: { effort: "medium", format: { type: "json_schema" } } });
+    const used = await aiUsage();
+    expect(used.calls).toBeGreaterThan(0);
+    expect(used.usd).toBeCloseTo((used.input * 4 + used.output * 20) / 1e6, 10);
     expect((await db.select().from(schema.llmUsage).where(eq(schema.llmUsage.task, "t"))).at(-1)).toMatchObject({ inputTokens: 10, outputTokens: 5 });
     mockFetch(() => sse("", "refusal"));
     await expect(ask()).rejects.toThrow("declined");
