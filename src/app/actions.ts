@@ -283,7 +283,7 @@ export const toggleTaskAction = channelAction("editor", z.object({ id: zId, done
 export const moveTaskAction = channelAction("editor", z.object({ id: zId, dueOn: zDay }), async (v, { channel }) => { await moveTask(channel.id, v.id, v.dueOn); return "Moved"; });
 
 export const saveChannel = channelAction("owner", z.object({
-  name: zText(80), concept: z.string().max(2000).default(""), audience: z.string().max(1000).default(""), pillars: zLines, tone: zText(300), language: z.string().regex(/^[a-z]{2}$/), country: z.string().regex(/^[A-Z]{2}$/), currency: zCurrency, tagline: z.string().max(100).default(""),
+  name: zText(80), concept: z.string().max(2000).default(""), audience: z.string().max(1000).default(""), pillars: zLines, tone: zText(300), language: z.string().regex(/^[a-z]{2}$/), country: z.string().regex(/^[A-Z]{2}$/), currency: zCurrency, tagline: z.string().max(100).default(""), yppJoined: z.enum(["none", "expanded", "full"]).default("none"),
   primary: zColor, secondary: zColor, background: zColor, text: zColor, voiceProvider: z.enum(["local", "elevenlabs"]), voiceId: zText(100), voiceSpeed: z.coerce.number().min(0.7).max(1.3), pronunciations: zLines,
 }), async (v, { user, channel }) => {
   const { tagline, primary, secondary, background, text, voiceProvider, voiceId, voiceSpeed, pronunciations, ...rest } = v;

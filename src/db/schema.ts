@@ -48,6 +48,7 @@ export const credentials = pgTable("credentials", {
   updatedAt: updated(),
 });
 
+export type YppJoined = "none" | "expanded" | "full";
 export const channels = pgTable("channels", {
   id: id(),
   name: text("name").notNull(),
@@ -59,6 +60,8 @@ export const channels = pgTable("channels", {
   country: text("country").notNull().default("US"),
   currency: text("currency").notNull().default("USD"),
   brand: jsonb("brand").$type<Brand>().notNull(),
+  // Which part of the YouTube Partner Program the owner says the channel is already in. YouTube's API doesn't tell us.
+  yppJoined: text("ypp_joined").$type<YppJoined>().notNull().default("none"),
   isDemo: boolean("is_demo").notNull().default(false),
   createdAt: created(),
 });

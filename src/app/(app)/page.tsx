@@ -23,7 +23,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
     channelSeries(channel.id, rangeOf(28)), yppStatus(channel), moneySummary(channel, `${new Date().getUTCFullYear()}-01-01`), approvedNiche(channel.id), insights(channel.id, 90), getCredential("ANTHROPIC_API_KEY"),
     db.select().from(schema.launchTasks).where(eq(schema.launchTasks.channelId, channel.id)).orderBy(asc(schema.launchTasks.position)),
   ]);
-  const n = new Map(stages.map((s) => [s.s, s.n])), t = totals(series), total = stages.reduce((a, s) => a + s.n, 0), nextTask = tasks.find((x) => !x.doneAt);
+  const n = new Map(stages.map((s) => [s.s, s.n])), t = totals(series), total = stages.reduce((a, s) => a + s.n, 0), nextTask = tasks.find((x) => !x.doneAt), nextTier = ypp.tiers.find((x) => !x.joined);
   const making = (["script_approved", "production", "video_ready"] as const).reduce((a, s) => a + (n.get(s) ?? 0), 0);
   const actions: { text: string; href: string; why: string }[] = [];
   if (!niche) actions.push({ text: "Choose a niche", href: "/niches", why: "Strategy, ideas and scripts build on it." });
@@ -60,7 +60,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
             : <Empty title="No analytics yet" action={<Link href="/settings#youtube" className="btn">Connect YouTube</Link>}>Figures appear here after you connect your channel. Nothing is filled in until then.</Empty>}
         </Panel>
         <Panel title="Partner program progress" note={ypp.provenance ? <Source p={ypp.provenance} /> : undefined} actions={<Link href="/monetization" className="link text-sm">Details</Link>}>
-          <div className="flex flex-col gap-3">{ypp.tiers[0].must.concat(ypp.tiers[0].either).map((b) => <div key={b.label}><div className="mb-1 flex justify-between text-sm"><span>{b.label}</span><span className="text-muted">{b.have == null ? "No data" : compact(b.have)} of {compact(b.need)}</span></div><Meter pct={b.pct} label={b.label} tone={b.met ? "bg-live" : "bg-accent"} /></div>)}</div>
+          {nextTier ? <div className="flex flex-col gap-3">{nextTier.must.concat(nextTier.either).map((b) => <div key={b.label}><div className="mb-1 flex justify-between text-sm"><span>{b.label}</span><span className="text-muted">{b.have == null ? "No data" : compact(b.have)} of {compact(b.need)}</span></div><Meter pct={b.pct} label={b.label} tone={b.met ? "bg-live" : "bg-accent"} /></div>)}</div> : <p className="text-sm text-muted">This channel is in the full program.</p>}
         </Panel>
         <Panel title="Money this year" note="Only amounts you recorded" actions={<Link href="/monetization" className="link text-sm">Tracker</Link>}>
           <div className="grid grid-cols-3 gap-3"><Stat label="Revenue" value={money(cash.total.gross, channel.currency)} /><Stat label="Costs and fees" value={money(cash.total.expenses + cash.total.fees, channel.currency)} /><Stat label="Net" value={money(cash.total.net, channel.currency)} /></div>

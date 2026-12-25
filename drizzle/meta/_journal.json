@@ -8,6 +8,13 @@
       "when": 1798221224625,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798239501914,
+      "tag": "0001_ypp_joined",
+      "breakpoints": true
     }
   ]
 }

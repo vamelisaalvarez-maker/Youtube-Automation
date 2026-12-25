@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { desc, eq } from "drizzle-orm";
+import Link from "next/link";
 import { ActionButton, ActionForm, CopyButton, Dialog } from "@/components/client";
 import { Bars, Chart } from "@/components/charts";
 import { TransactionForm } from "@/components/transaction-form";
-import { Empty, Field, Header, Meter, Panel, Scroll, Select, Source, Stat, Tabs, Tag } from "@/components/ui";
+import { Empty, Field, Header, Meter, Notice, Panel, Scroll, Select, Source, Stat, Tabs, Tag } from "@/components/ui";
 import { db, schema } from "@/db";
 import { pageContext } from "@/lib/channel";
 import { env } from "@/lib/env";
@@ -44,8 +45,9 @@ async function Ypp() {
   return (
     <div className="flex flex-col gap-6">
       {y.provenance && <Source p={y.provenance}>{y.provenance === "simulated" ? "Simulated progress for the demo" : `From ${y.days} days of data`}</Source>}
-      <div className="grid gap-6 lg:grid-cols-2">{y.tiers.map((t) => <Panel key={t.name} title={t.name} note={t.unlocks} actions={t.numbersMet && <Tag tone="ok">Numbers reached</Tag>}><div className="flex flex-col gap-4">{t.must.map((b) => <Bar key={b.label} b={b} />)}<div className="text-sm text-muted">and one of these two</div>{t.either.map((b) => <Bar key={b.label} b={b} />)}</div></Panel>)}</div>
-      <Panel title="What the numbers don't cover"><ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm marker:text-muted"><li>YouTube reviews every channel by hand after you apply. Reaching the numbers isn&apos;t approval.</li><li>Watch hours from the Shorts feed don&apos;t count. The hours above leave out an estimate of them, so expect small differences from YouTube Studio.</li><li>You also need 2-step verification, an AdSense for YouTube account, no active strikes, and to live where the program is available.</li><li>Updated program terms apply from February 1, 2027. Members have to accept them by January 31, 2027.</li></ul><p className="mt-3 text-sm text-muted">Requirements read on {showDay(y.verifiedOn)} from <a className="link" href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noreferrer">YouTube Help</a>. If they change, edit them in Settings.</p></Panel>
+      <div className="grid gap-6 lg:grid-cols-2">{y.tiers.map((t) => <Panel key={t.name} title={t.name} note={t.unlocks} actions={t.joined ? <Tag tone="ok">You&apos;re in</Tag> : t.numbersMet && <Tag tone="ok">Numbers reached</Tag>}>{t.joined ? <p className="text-sm text-muted">Your settings say this channel is already in. The entry numbers no longer apply to it.</p> : <div className="flex flex-col gap-4">{t.must.map((b) => <Bar key={b.label} b={b} />)}<div className="text-sm text-muted">and one of these two</div>{t.either.map((b) => <Bar key={b.label} b={b} />)}</div>}</Panel>)}</div>
+      {y.change && <Notice tone="warn" title={`Ad revenue gets harder to reach on ${showDay(y.change.from)}`}>From that day, new applicants need {compact(y.change.fullHours)} watch hours or {compact(y.change.fullShorts)} Shorts views, as well as 1,000 subscribers. Channels already in the program aren&apos;t affected. If yours is, say so under <Link className="link" href="/settings">Settings</Link>.</Notice>}
+      <Panel title="What the numbers don't cover"><ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm marker:text-muted"><li>YouTube reviews every channel by hand after you apply. Reaching the numbers isn&apos;t approval.</li><li>Watch hours from the Shorts feed don&apos;t count. The hours above leave out an estimate of them, so expect small differences from YouTube Studio.</li><li>You also need 2-step verification, an AdSense for YouTube account, no active strikes, and to live where the program is available.</li><li>Updated program terms apply from February 1, 2027. Members have to accept them by January 31, 2027.</li><li>From February 1, 2027, earning from Shorts also takes 10M qualified Shorts views in the last 90 days, for members too.</li></ul><p className="mt-3 text-sm text-muted">Requirements read on {showDay(y.verifiedOn)} from <a className="link" href="https://support.google.com/youtube/answer/72851" target="_blank" rel="noreferrer">YouTube Help</a>, including its page on <a className="link" href="https://support.google.com/youtube/answer/12843009" target="_blank" rel="noreferrer">changes to the program</a>. If they change, edit them in Settings.</p></Panel>
     </div>
   );
 }

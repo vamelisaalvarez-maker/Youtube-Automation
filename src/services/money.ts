@@ -1,5 +1,6 @@
 import { and, desc, eq, gte, lte } from "drizzle-orm";
 import { db, schema } from "@/db";
+import type { YppJoined } from "@/db/schema";
 import { record } from "@/lib/activity";
 import { UserError } from "@/lib/errors";
 import { isoDay } from "@/lib/format";
@@ -64,13 +65,17 @@ export async function moneySummary(channel: Channel, from?: string, to?: string)
 }
 
 export type YppInput = { subs: number | null; watchHours: number | null; shorts90: number | null; uploads90: number | null };
-/** Progress towards each tier. A tier needs its subscribers (and uploads) plus either watch hours or Shorts views. */
-export function yppProgress(i: YppInput, t: AppSettings["ypp"]) {
+/** What a new applicant needs for ad revenue, from support.google.com/youtube/answer/12843009. Channels already in are not affected. */
+export const YPP_CHANGE = { from: "2027-02-01", fullHours: 8000, fullShorts: 20_000_000 };
+export const yppRule = (day: string) => (day < YPP_CHANGE.from ? { fullHours: 4000, fullShorts: 10_000_000 } : { fullHours: YPP_CHANGE.fullHours, fullShorts: YPP_CHANGE.fullShorts });
+/** Progress towards each tier on a given day (YYYY-MM-DD). A tier needs its subscribers (and uploads) plus either watch hours or Shorts views. */
+export function yppProgress(i: YppInput, t: AppSettings["ypp"], day: string, joined: YppJoined = "none") {
+  const rule = yppRule(day), fullHours = t.fullHours ?? rule.fullHours, fullShorts = t.fullShorts ?? rule.fullShorts;
   const bar = (label: string, have: number | null, need: number) => ({ label, have, need, pct: have == null ? 0 : Math.min(100, Math.floor((have / need) * 100)), met: have != null && have >= need });
-  const tier = (name: string, unlocks: string, must: ReturnType<typeof bar>[], either: ReturnType<typeof bar>[]) => ({ name, unlocks, must, either, numbersMet: must.every((b) => b.met) && either.some((b) => b.met) });
+  const tier = (name: string, isIn: boolean, unlocks: string, must: ReturnType<typeof bar>[], either: ReturnType<typeof bar>[]) => ({ name, joined: isIn, unlocks, must, either, numbersMet: must.every((b) => b.met) && either.some((b) => b.met) });
   return [
-    tier("Expanded program", "Fan funding, such as memberships and Supers, and selected Shopping features", [bar("Subscribers", i.subs, t.expandedSubs), bar("Public uploads, 90 days", i.uploads90, t.expandedUploads)], [bar("Public watch hours, 12 months", i.watchHours, t.expandedHours), bar("Public Shorts views, 90 days", i.shorts90, t.expandedShorts)]),
-    tier("Full program", "Ad and YouTube Premium revenue sharing", [bar("Subscribers", i.subs, t.fullSubs)], [bar("Public watch hours, 12 months", i.watchHours, t.fullHours), bar("Public Shorts views, 90 days", i.shorts90, t.fullShorts)]),
+    tier("Expanded program", joined !== "none", "Fan funding, such as memberships and Supers, and selected Shopping features", [bar("Subscribers", i.subs, t.expandedSubs), bar("Public uploads, 90 days", i.uploads90, t.expandedUploads)], [bar("Public watch hours, 12 months", i.watchHours, t.expandedHours), bar("Public Shorts views, 90 days", i.shorts90, t.expandedShorts)]),
+    tier("Full program", joined === "full", "Ad and YouTube Premium revenue sharing", [bar("Subscribers", i.subs, t.fullSubs)], [bar("Public watch hours, 12 months", i.watchHours, fullHours), bar("Public Shorts views, 90 days", i.shorts90, fullShorts)]),
   ];
 }
 export async function yppStatus(channel: Channel) {
@@ -82,5 +87,8 @@ export async function yppStatus(channel: Channel) {
   // Shorts-feed hours don't count. Their share is approximated by views, so this is a rough figure.
   const hours = has ? Math.round((y.watchMinutes / 60) * (y.views ? y.longViews / y.views : 1)) : null;
   const input: YppInput = { subs: conn?.subscribers ?? (channel.isDemo ? year.reduce((n, r) => n + r.subsGained - r.subsLost, 0) : null), watchHours: hours, shorts90: has ? q.shortsViews : null, uploads90: vids.length ? vids.filter((v) => +v.at > Date.now() - 90 * 864e5).length : null };
-  return { tiers: yppProgress(input, ypp), provenance: y.provenance, days: year.length, verifiedOn: ypp.verifiedOn };
+  const today = isoDay(new Date()), joined = channel.yppJoined;
+  // Only worth announcing while it is ahead, still applies to this channel, and isn't replaced by the owner's own numbers.
+  const change = today < YPP_CHANGE.from && joined !== "full" && (ypp.fullHours == null || ypp.fullShorts == null) ? YPP_CHANGE : null;
+  return { tiers: yppProgress(input, ypp, today, joined), change, provenance: y.provenance, days: year.length, verifiedOn: ypp.verifiedOn };
 }
