@@ -1,0 +1,21 @@
+import type { Metadata } from "next";
+import { ActionForm, CopyButton, Dialog } from "@/components/client";
+import { Check, Empty, Field, Header, Notice, Panel, Tag } from "@/components/ui";
+import { pageContext } from "@/lib/channel";
+import { affiliateUrl, AFFILIATE_DISCLOSURE } from "@/services/package";
+import { listAffiliates } from "@/services/partners";
+import { saveAffiliateAction } from "../../actions";
+
+export const metadata: Metadata = { title: "Affiliate manager" };
+export default async function Affiliates() {
+  const { channel } = await pageContext(), links = await listAffiliates(channel.id), local = /\/\/(localhost|127\.)/.test(affiliateUrl("x"));
+  const Form = ({ l }: { l?: (typeof links)[number] }) => <ActionForm action={saveAffiliateAction} reset={!l} className="flex flex-col gap-3">{l && <input type="hidden" name="id" value={l.id} />}<div className="grid gap-3 sm:grid-cols-2"><Field label="Program"><input name="program" defaultValue={l?.program} required maxLength={100} className="input" placeholder="Amazon Associates" /></Field><Field label="Product"><input name="product" defaultValue={l?.product} required maxLength={120} className="input" /></Field></div><Field label="Your affiliate link"><input name="url" type="url" defaultValue={l?.url} required className="input" /></Field><Field label="Commission" hint="As the program states it. For your own reference."><input name="commission" defaultValue={l?.commission} maxLength={100} className="input" placeholder="4% of sales" /></Field><Field label="Fits videos about" hint="Keywords, separated by commas. Used to suggest it."><input name="keywords" defaultValue={l?.keywords.join(", ")} className="input" /></Field><Check name="hasUsed" on={l?.hasUsed} label="I have used this product" hint="Scripts never claim experience you don't have" /><Check name="active" on={l?.active ?? true} label="Active" /><button className="btn btn-primary self-start">Save link</button></ActionForm>;
+  return (
+    <>
+      <Header title="Affiliate manager" actions={<Dialog title="Add an affiliate link" label="Add link" className="btn btn-primary">{Form({})}</Dialog>}>Recommend only what you would tell a friend to buy. Clicks are counted without storing anything about the visitor.</Header>
+      {local && <Notice tone="warn" title="Short links don't work for viewers yet">They point to this computer. Once the app runs at a public address, set APP_URL to it. Until then, the checklist blocks videos that use them.</Notice>}
+      {links.length ? <ul className="grid gap-5 lg:grid-cols-2">{links.map((l) => <li key={l.id}><Panel title={l.product} note={`${l.program}${l.commission ? `, ${l.commission}` : ""}`} actions={<>{!l.active && <Tag>Off</Tag>}{l.hasUsed ? <Tag tone="ok">Used by you</Tag> : <Tag tone="warn">Not used yourself</Tag>}</>}><div className="flex flex-wrap items-center gap-6"><div><div className="font-display text-2xl font-semibold">{l.clicks}</div><div className="text-xs text-muted">clicks, 30 days</div></div><div className="min-w-0 flex-1"><div className="truncate text-sm">{affiliateUrl(l.slug)}</div><div className="mt-2 flex gap-2"><CopyButton text={affiliateUrl(l.slug)} label="Copy link" /><Dialog title={l.product} label="Edit">{Form({ l })}</Dialog></div></div></div>{l.items.length > 0 && <ul className="mt-4 divide-y divide-line border-t border-line text-sm">{l.items.map((i) => <li key={i.itemId} className="flex justify-between gap-3 py-1.5"><span className="truncate">{i.title}</span><span className="text-muted">{i.clicks} clicks</span></li>)}</ul>}</Panel></li>)}</ul> : <Empty title="No affiliate links yet">Add products from programs you have joined. The SEO optimizer suggests them for videos where they fit.</Empty>}
+      <Panel title="How it works" className="mt-6"><ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm marker:text-muted"><li>Videos with links get this line in the description: &ldquo;{AFFILIATE_DISCLOSURE}&rdquo;</li><li>Networks don&apos;t share sales with this app. Record commissions under Monetization when you are paid.</li><li>Some programs, Amazon among them, restrict link shorteners and redirects. Read your program&apos;s rules, and use its original link where it asks for that.</li></ul></Panel>
+    </>
+  );
+}

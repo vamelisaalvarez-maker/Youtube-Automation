@@ -1,3 +1,4 @@
+import { SESSION_COOKIE } from "./session-cookie";
 import { and, eq, gt, lt } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
@@ -6,7 +7,6 @@ import { db, schema } from "@/db";
 import { hashPassword, sha256, token, verifyPassword } from "./crypto";
 import { env } from "./env";
 
-const COOKIE = "yta_session";
 const DAYS = 14;
 export type User = Omit<typeof schema.users.$inferSelect, "passwordHash">;
 export type Role = User["role"];
@@ -38,16 +38,16 @@ export async function checkLogin(email: string, password: string) {
 }
 
 export async function setSessionCookie(t: string) {
-  (await cookies()).set(COOKIE, t, { httpOnly: true, sameSite: "lax", secure: env().APP_URL.startsWith("https"), path: "/", maxAge: DAYS * 86400 });
+  (await cookies()).set(SESSION_COOKIE, t, { httpOnly: true, sameSite: "lax", secure: env().APP_URL.startsWith("https"), path: "/", maxAge: DAYS * 86400 });
 }
 export async function endSession() {
   const jar = await cookies();
-  const t = jar.get(COOKIE)?.value;
+  const t = jar.get(SESSION_COOKIE)?.value;
   if (t) await db.delete(schema.sessions).where(eq(schema.sessions.tokenHash, sha256(t)));
-  jar.delete(COOKIE);
+  jar.delete(SESSION_COOKIE);
 }
 export const currentUser = cache(async () => {
-  const t = (await cookies()).get(COOKIE)?.value;
+  const t = (await cookies()).get(SESSION_COOKIE)?.value;
   return t ? userForToken(t) : null;
 });
 export async function requireUser(role: Role = "viewer") {

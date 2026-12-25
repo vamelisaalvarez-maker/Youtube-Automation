@@ -1,8 +1,7 @@
 import type { NextConfig } from "next";
 
 const config: NextConfig = {
-  output: "standalone",
-  serverExternalPackages: ["sharp", "pg", "archiver"],
+  serverExternalPackages: ["sharp", "pg", "yazl"],
   poweredByHeader: false,
   experimental: { serverActions: { bodySizeLimit: "2mb" } },
   async headers() {
@@ -21,7 +20,7 @@ const config: NextConfig = {
               "default-src 'self'",
               `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""}`,
               "style-src 'self' 'unsafe-inline'",
-              "img-src 'self' data: https://i.ytimg.com https://yt3.ggpht.com",
+              "img-src 'self' data: https://i.ytimg.com https://yt3.ggpht.com https://images.pexels.com https://api.openverse.org",
               "media-src 'self'",
               "connect-src 'self'",
               "frame-ancestors 'none'",

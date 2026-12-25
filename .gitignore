@@ -10,3 +10,5 @@ next-env.d.ts
 test-results
 playwright-report
 .DS_Store
+e2e/.state
+e2e/.shots

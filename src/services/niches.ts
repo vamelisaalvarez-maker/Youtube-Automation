@@ -76,6 +76,17 @@ const profileSchema = z.object({
   scores: z.object(Object.fromEntries(KEYS.map((k) => [k, z.object({ score: z.number().describe(`0 to 10, higher is better for a new channel. ${CRITERIA[k]}`), rationale: z.string() })])) as Record<Criterion, z.ZodObject<{ score: z.ZodNumber; rationale: z.ZodString }>>),
 });
 
+/** What a niche looks like without research. Always stored as simulated. */
+export const templateProfile = (category: (typeof CATEGORIES)[number]) => {
+  const seed = NICHE_SEEDS[category];
+  return {
+    audience: seed.audience, problems: seed.problems, landscape: "Not researched. Add an AI key and a YouTube API key to get a real assessment.",
+    demand: "Not measured.", differentiation: "Show the full process on one real example, including what went wrong.", topics: seedTopics(seed),
+    affiliateProducts: seed.affiliate, sponsorCategories: seed.sponsors, digitalProducts: seed.products,
+    effort: "Not assessed.", risks: [seed.risk], rpmNote: "No figure available without research.",
+    scores: Object.fromEntries(KEYS.map((k, i) => [k, { score: seed.scores[i], rationale: "Starting judgement from a built-in template, not a measurement." }])) as z.infer<typeof profileSchema>["scores"],
+  };
+};
 export async function discover({ job, progress }: JobContext) {
   const channelId = job.channelId!;
   const channel = await getChannel(channelId);
@@ -98,13 +109,7 @@ export async function discover({ job, progress }: JobContext) {
     const { data: p, provenance } = await generate({
       task: "niche.profile", schema: profileSchema,
       prompt: `Assess the YouTube niche "${cand.name}" for a new channel. Score every criterion from 0 to 10 where higher is better for the creator: for "competition", 10 means wide open. Be willing to score low. Base claims on the material below, and say when something is only your judgement. Give at least 30 specific topics.\n${channelBrief(channel)}\n${asData("youtube sample", m ?? "not available")}\n${asData("web research", web?.notes ?? "not available")}`,
-      simulate: () => ({
-        audience: seed.audience, problems: seed.problems, landscape: "Not researched. Add an AI key and a YouTube API key to get a real assessment.",
-        demand: "Not measured.", differentiation: "Show the full process on one real example, including what went wrong.", topics: seedTopics(seed),
-        affiliateProducts: seed.affiliate, sponsorCategories: seed.sponsors, digitalProducts: seed.products,
-        effort: "Not assessed.", risks: [seed.risk], rpmNote: "No figure available without research.",
-        scores: Object.fromEntries(KEYS.map((k, i) => [k, { score: seed.scores[i], rationale: "Starting judgement from a built-in template, not a measurement." }])) as z.infer<typeof profileSchema>["scores"],
-      }),
+      simulate: () => templateProfile(category),
     });
     let topics = unique(p.topics);
     if (topics.length < 30) {

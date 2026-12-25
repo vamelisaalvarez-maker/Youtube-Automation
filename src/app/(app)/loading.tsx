@@ -1,0 +1,1 @@
+export default function Loading() { return <div role="status" className="animate-pulse"><span className="sr-only">Loading</span><div className="h-8 w-56 rounded bg-raised" /><div className="mt-6 h-40 rounded-lg bg-surface" /><div className="mt-4 h-64 rounded-lg bg-surface" /></div>; }

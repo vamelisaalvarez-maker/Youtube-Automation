@@ -1,0 +1,2 @@
+export const LANGUAGES = { en: "English", tl: "Filipino", es: "Spanish", pt: "Portuguese", fr: "French", de: "German", id: "Indonesian", hi: "Hindi", ja: "Japanese" };
+export const COUNTRIES = { US: "United States", PH: "Philippines", GB: "United Kingdom", CA: "Canada", AU: "Australia", IN: "India", SG: "Singapore", ID: "Indonesia", DE: "Germany", FR: "France", ES: "Spain", MX: "Mexico", BR: "Brazil", JP: "Japan", ZA: "South Africa", NG: "Nigeria" };

@@ -4,6 +4,7 @@ const schema = z.object({
   DATABASE_URL: z.string().min(1, "DATABASE_URL is required"),
   ENCRYPTION_KEY: z.string().refine((v) => Buffer.from(v, "base64").length === 32, "ENCRYPTION_KEY must be 32 bytes, base64 encoded (openssl rand -base64 32)"),
   APP_URL: z.url().default("http://localhost:3000").transform((u) => u.replace(/\/$/, "")),
+  SETUP_TOKEN: z.string().optional(),
   STORAGE_DIR: z.string().default("./storage"),
   S3_BUCKET: z.string().optional(),
   S3_REGION: z.string().default("auto"),

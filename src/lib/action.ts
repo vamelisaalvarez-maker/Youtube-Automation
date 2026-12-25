@@ -21,7 +21,7 @@ export function formObject(fd: FormData) {
 
 /** Every mutation goes through here: authenticate, authorize, validate, run, report. */
 export function action<S extends z.ZodType>(
-  role: Role, schema: S, fn: (input: z.infer<S>, user: User) => Promise<string | { message: string; jobId?: string }>,
+  role: Role, schema: S, fn: (input: z.infer<S>, user: User, fd: FormData) => Promise<string | { message: string; jobId?: string }>,
 ) {
   return async (_prev: ActionState, fd: FormData): Promise<ActionState> => {
     const user = await currentUser();
@@ -33,7 +33,7 @@ export function action<S extends z.ZodType>(
       return { ok: false, message: `${i.path.join(".") || "Form"}: ${i.message}` };
     }
     try {
-      const r = await fn(parsed.data, user);
+      const r = await fn(parsed.data, user, fd);
       revalidatePath("/", "layout");
       return { ok: true, ...(typeof r === "string" ? { message: r } : r) };
     } catch (e) {
