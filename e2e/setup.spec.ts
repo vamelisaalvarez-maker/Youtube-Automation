@@ -9,6 +9,6 @@ test("protects a new installation and creates the owner", async ({ page }) => {
   await expect(page.locator("form").getByRole("alert")).toContainText("setup code is wrong");
   await fill("e2e-setup-code");
   await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
-  await expect(page.getByText("AI writing isn't connected")).toBeVisible();
+  await expect(page.getByRole("main").getByText("AI writing isn't connected")).toBeVisible();
   await page.context().storageState({ path: STATE });
 });

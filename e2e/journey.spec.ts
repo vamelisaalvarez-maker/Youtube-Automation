@@ -75,7 +75,7 @@ test("makes a thumbnail and the details", async () => {
   await page.goto(`/seo?item=${id}`);
   await page.getByRole("button", { name: "Write title and description" }).click();
   await page.getByRole("main").getByLabel("Title", { exact: false }).first().waitFor({ timeout: 60_000 });
-  await page.locator('input[name="title"]').fill("Sort a messy folder in nine minutes");
+  await page.getByRole("main").locator('input[name="title"]').fill("Sort a messy folder in nine minutes");
   await page.locator('textarea[name="description"]').fill("Follow along and sort one messy folder. I show the order I use, what I skip, and how long each part took on my own laptop. No extra software is needed.");
   await page.locator('textarea[name="pinnedComment"]').fill("Which folder will you sort first?"); await page.locator('textarea[name="endScreen"]').fill("Another short tidy-up");
   await page.getByRole("button", { name: "Save details" }).click();
@@ -100,7 +100,7 @@ test("publishes only after an explicit approval of this version", async () => {
   expect(zip.status()).toBe(200); expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
 
   // Any later change voids the approval.
-  await page.goto(`/seo?item=${id}`); await page.locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
+  await page.goto(`/seo?item=${id}`); await page.getByRole("main").locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
   expect((await page.request.get(`/api/export/${id}?channel=${channel}`)).status()).toBe(400);
   await page.goto(`/publishing?item=${id}`); await page.getByRole("button", { name: "Run the check" }).click(); await expect(page.getByRole("button", { name: "Approve for publishing" })).toBeEnabled({ timeout: 60_000 });
   await page.getByRole("main").getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();
