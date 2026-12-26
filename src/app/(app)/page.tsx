@@ -44,7 +44,7 @@ export default async function Overview({ searchParams }: { searchParams: Promise
 
       <section aria-label="Videos by stage" className="panel mb-6 overflow-x-auto" tabIndex={0}>
         <ol className="grid min-w-[60rem] grid-cols-11">
-          {ITEM_STATUSES.map((s) => { const c = n.get(s) ?? 0, hot = s === "awaiting_review" && c > 0; return <li key={s} className="border-r border-line last:border-0"><Link href={`/ideas?status=${s}`} className={`flex h-full flex-col justify-between gap-2 p-3 hover:bg-raised ${hot ? "bg-accent text-[#1a1705] hover:!bg-[#ffe06a]" : ""}`}><span className={`font-display text-2xl font-semibold ${c ? "" : "text-[#5c687b]"}`}>{c}</span><span className={`text-xs leading-snug ${hot ? "font-semibold" : "text-muted"}`}>{STATUS_LABEL[s]}</span></Link></li>; })}
+          {ITEM_STATUSES.map((s) => { const c = n.get(s) ?? 0, hot = s === "awaiting_review" && c > 0; return <li key={s} className="border-r border-line last:border-0"><Link href={`/ideas?status=${s}`} className={`flex h-full flex-col justify-between gap-2 p-3 hover:bg-raised ${hot ? "bg-accent text-[#2b0519] hover:!bg-[#ff8cc8]" : ""}`}><span className={`font-display text-2xl font-semibold ${c ? "" : "text-[#7585a8]"}`}>{c}</span><span className={`text-xs leading-snug ${hot ? "font-semibold" : "text-muted"}`}>{STATUS_LABEL[s]}</span></Link></li>; })}
         </ol>
       </section>
 

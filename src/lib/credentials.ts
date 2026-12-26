@@ -6,7 +6,7 @@ export const CREDENTIALS = {
   ANTHROPIC_API_KEY: "Anthropic API key", YOUTUBE_API_KEY: "YouTube Data API key",
   GOOGLE_CLIENT_ID: "Google OAuth client ID", GOOGLE_CLIENT_SECRET: "Google OAuth client secret",
   ELEVENLABS_API_KEY: "ElevenLabs API key", OPENAI_API_KEY: "OpenAI API key",
-  PEXELS_API_KEY: "Pexels API key", WEBHOOK_URL: "Webhook URL",
+  PEXELS_API_KEY: "Pexels API key", RUNWAYML_API_SECRET: "Runway API key", GEMINI_API_KEY: "Gemini API key (Veo)", KLING_API_KEY: "Kling API key", WEBHOOK_URL: "Webhook URL",
 } as const;
 export type CredentialName = keyof typeof CREDENTIALS;
 

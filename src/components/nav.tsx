@@ -1,5 +1,5 @@
 "use client";
-import { Activity, BadgeDollarSign, CalendarDays, ChartNoAxesColumn, Clapperboard, FileText, Handshake, Image as ImageIcon, LayoutDashboard, Lightbulb, Link2, LoaderCircle, Menu, Rocket, ScrollText, Search, Send, Settings, Target, Telescope, Workflow, X } from "lucide-react";
+import { Activity, BadgeDollarSign, CalendarDays, ChartNoAxesColumn, Clapperboard, FileText, Film, Handshake, Image as ImageIcon, LayoutDashboard, Lightbulb, Link2, LoaderCircle, Menu, Rocket, ScrollText, Search, Send, Settings, Target, Telescope, Workflow, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,7 +8,7 @@ import { useJobs } from "./client";
 const NAV = [
   { group: "", links: [["/", "Overview", LayoutDashboard], ["/launch", "30-day launch", Rocket]] },
   { group: "Plan", links: [["/niches", "Niche research", Telescope], ["/competitors", "Competitors", Target], ["/ideas", "Content ideas", Lightbulb], ["/calendar", "Content calendar", CalendarDays]] },
-  { group: "Make", links: [["/scripts", "AI scriptwriter", ScrollText], ["/production", "Video production", Clapperboard], ["/thumbnails", "Thumbnail studio", ImageIcon], ["/seo", "SEO optimizer", Search]] },
+  { group: "Make", links: [["/scripts", "AI scriptwriter", ScrollText], ["/studio", "Cinematic studio", Film], ["/production", "Video production", Clapperboard], ["/thumbnails", "Thumbnail studio", ImageIcon], ["/seo", "SEO optimizer", Search]] },
   { group: "Publish", links: [["/publishing", "Publishing manager", Send], ["/analytics", "YouTube analytics", ChartNoAxesColumn]] },
   { group: "Earn", links: [["/monetization", "Monetization", BadgeDollarSign], ["/affiliates", "Affiliate manager", Link2], ["/sponsors", "Sponsorship CRM", Handshake]] },
   { group: "Run", links: [["/automation", "Automation", Workflow], ["/reports", "Reports", FileText], ["/settings", "Settings and integrations", Settings]] },
@@ -26,7 +26,7 @@ function Links({ onPick }: { onPick?: () => void }) {
     </nav>
   );
 }
-const Brand = () => <Link href="/" className="flex items-center gap-2 px-5 py-4 font-display text-lg font-bold" style={{ fontStretch: "118%" }}><span aria-hidden className="grid h-5 w-7 grid-cols-4 overflow-hidden rounded-sm">{["#e9edf3", "#f2cf4b", "#35c48d", "#e58ad9"].map((c) => <i key={c} style={{ background: c }} />)}</span>Channel desk</Link>;
+const Brand = () => <Link href="/" className="flex items-center gap-2 px-5 py-4 font-display text-lg font-bold" style={{ fontStretch: "118%" }}><span aria-hidden className="grid h-5 w-7 grid-cols-4 overflow-hidden rounded-sm">{["#eaf0fb", "#f06ab2", "#35c48d", "#6fb1f5"].map((c) => <i key={c} style={{ background: c }} />)}</span>Channel desk</Link>;
 
 export function Sidebar() { return <aside className="sticky top-0 hidden h-dvh w-60 flex-none overflow-y-auto border-r border-line bg-surface lg:block"><Brand /><Links /></aside>; }
 export function MobileNav() {

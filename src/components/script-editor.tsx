@@ -2,11 +2,10 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { saveScriptAction } from "@/app/actions";
-import { TRANSITIONS, VISUALS, type Scene, type ScriptContent } from "@/lib/types";
+import { VISUAL_NAMES, TRANSITIONS, VISUALS, type Scene, type ScriptContent } from "@/lib/types";
 import { ActionForm } from "./client";
 import { Field, Panel } from "./ui";
 
-const VISUAL_NAMES: Record<(typeof VISUALS)[number], string> = { title: "Title card", bullets: "Bullet points", stat: "Big number", quote: "Quote", steps: "Steps", comparison: "Comparison", footage: "Footage" };
 const BLANK: Scene = { heading: "New scene", section: "main", narration: "", onScreenText: [], visual: "bullets", footage: "", visualPrompt: "", sfx: "", editing: "", transition: "cut" };
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 

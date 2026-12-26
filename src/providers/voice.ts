@@ -9,7 +9,7 @@ import type { Brand } from "@/lib/types";
 
 /** Word timings are present only when the provider measured them. */
 export type Speech = { file: string; duration: number; words?: { text: string; start: number; end: number }[] };
-type Input = { text: string; voiceId: string; speed: number; dir: string; name: string };
+type Input = { text: string; voiceId: string; speed: number; dir: string; name: string; /** Delivery, for voices that can act. */ tone?: { stability: number; style: number } };
 export interface VoiceProvider { speak(i: Input): Promise<Speech> }
 
 export const LOCAL_VOICES = [
@@ -51,12 +51,12 @@ export function wordsFromAlignment(a: Alignment) {
   return out;
 }
 const elevenlabs = (key: string, model: string): VoiceProvider => ({
-  async speak({ text, voiceId, speed, dir, name }) {
+  async speak({ text, voiceId, speed, dir, name, tone }) {
     const r = await httpJson<{ audio_base64: string; alignment: Alignment | null }>(
       `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps?output_format=mp3_44100_128`, {
         service: "ElevenLabs", method: "POST", timeoutMs: 180_000,
         headers: { "xi-api-key": key, "content-type": "application/json" },
-        body: JSON.stringify({ text, model_id: model, voice_settings: { speed: Math.min(1.2, Math.max(0.7, speed)) } }),
+        body: JSON.stringify({ text, model_id: model, voice_settings: { speed: Math.min(1.2, Math.max(0.7, speed)), ...tone } }),
       });
     const file = path.join(dir, `${name}.mp3`);
     await writeFile(file, Buffer.from(r.audio_base64, "base64"));

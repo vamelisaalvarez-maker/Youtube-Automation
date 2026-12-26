@@ -17,6 +17,12 @@ import { render } from "./render";
 import { performanceReport } from "./reports";
 import { factCheck, generateScript, latestScript } from "./scripts";
 import { generateSeo, getMetadata } from "./seo";
+import { matchBroll } from "./studio/broll";
+import { directStoryboard } from "./studio/direction";
+import { generateClip } from "./studio/generate";
+import { recheck } from "./studio/qc";
+import { findShorts } from "./studio/shorts";
+import { writeHooks } from "./studio/story";
 import { generateThumbnails } from "./thumbnails";
 import { JOB_NAMES, nextRun, runWorkflow } from "./workflows";
 
@@ -75,9 +81,12 @@ export const HANDLERS: Record<string, Handler> = {
   "script.generate": generateScript, "script.factcheck": factCheck, render, "thumbnails.generate": generateThumbnails, "seo.generate": generateSeo,
   "compliance.run": runCompliance, "policy.check": checkPolicies, "publish.upload": upload, "publish.status": checkStatus,
   "analytics.sync": syncAnalytics, "report.weekly": performanceReport(7), "report.monthly": performanceReport(30), "sponsor.research": researchSponsor,
+  "storyboard.direct": directStoryboard, "story.hooks": writeHooks, "clip.generate": generateClip, "broll.match": matchBroll, "shorts.find": findShorts, "qc.run": recheck,
 };
 export async function onJobFailed(job: Job, error: string) {
   if (job.type === "publish.upload") await uploadFailed(job, error);
+  // A clip that never left this machine cost nothing, so its booked budget is released.
+  if (job.type === "clip.generate") await db.update(schema.generations).set({ status: "failed", actualUsd: 0, error }).where(and(eq(schema.generations.id, String(job.payload.generationId)), eq(schema.generations.status, "queued")));
   await record({ channelId: job.channelId, itemId: job.itemId, actor: "Automation", action: "failed", summary: `${JOB_NAMES[job.type] ?? job.type} failed: ${error}`.slice(0, 500) });
   await notify(job.channelId, `${JOB_NAMES[job.type] ?? job.type} failed`, "/automation#jobs");
 }

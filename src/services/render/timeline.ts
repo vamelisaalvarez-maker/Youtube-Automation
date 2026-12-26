@@ -12,7 +12,7 @@ export type Placed = Clip & { start: number; overlap: number };
 export function buildTimeline(clips: Clip[]): { clips: Placed[]; duration: number } {
   let end = 0;
   const placed = clips.map((c, i) => {
-    const overlap = i === 0 || c.transition === "cut" ? 0 : Math.min(TRANSITION_SECONDS, c.duration / 3, clips[i - 1].duration / 3);
+    const overlap = i === 0 || c.transition === "cut" ? 0 : Math.min(TRANSITION_SECONDS * (c.transition === "dissolve" ? 2 : 1), c.duration / 3, clips[i - 1].duration / 3);
     const start = Math.max(0, end - overlap);
     end = start + c.duration;
     return { ...c, start, overlap };
@@ -57,7 +57,7 @@ export const toSrt = (track: TextTrack) =>
   track.map((c, i) => { const f = (x: number) => { const s = stamp(x, ",", 3); return `${String(s.h).padStart(2, "0")}:${s.rest}`; }; return `${i + 1}\n${f(c.start)} --> ${f(c.end)}\n${c.text}\n`; }).join("\n");
 
 export function toAss(track: TextTrack, [w, h]: readonly [number, number]) {
-  const portrait = h > w, size = Math.round(Math.min(w, h) * (portrait ? 0.062 : 0.046));
+  const portrait = h > w, size = Math.round(Math.min(w, h) * (portrait ? 0.066 : 0.056));
   const f = (x: number) => { const s = stamp(x, ".", 2); return `${s.h}:${s.rest}`; };
   // Braces and backslashes are ASS control characters.
   const safe = (t: string) => t.replace(/\\/g, "/").replace(/\{/g, "(").replace(/\}/g, ")").replace(/\n/g, " ");
@@ -70,7 +70,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Main,DejaVu Sans,${size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,${Math.max(2, Math.round(size / 14))},0,2,${Math.round(w * 0.08)},${Math.round(w * 0.08)},${Math.round(h * (portrait ? 0.2 : 0.06))},1
+Style: Main,Archivo,${size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H96000000,1,0,0,0,100,100,0,0,1,${Math.max(2, Math.round(size / 14))},0,2,${Math.round(w * 0.08)},${Math.round(w * 0.08)},${Math.round(h * (portrait ? 0.2 : 0.06))},1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text

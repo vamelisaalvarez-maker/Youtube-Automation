@@ -15,6 +15,13 @@
       "when": 1798239501914,
       "tag": "0001_ypp_joined",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798254644309,
+      "tag": "0002_cinematic_studio",
+      "breakpoints": true
     }
   ]
 }

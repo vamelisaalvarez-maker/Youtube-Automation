@@ -12,6 +12,7 @@ import { alignWords, buildTimeline, toAss, toCaptions, toChapters, toSrt } from 
 const scene = (p: Partial<Scene> = {}): Scene => ({ heading: "One step", section: "Main", narration: "This is a short line.", onScreenText: ["Point one", "Point two"], visual: "bullets", footage: "", visualPrompt: "", sfx: "", editing: "", transition: "fade", ...p });
 
 describe("timeline", () => {
+  it("gives a dissolve twice the time of a fade", () => { const len = (transition: "fade" | "dissolve") => buildTimeline([{ duration: 5, transition: "cut" }, { duration: 5, transition }]).clips[1].overlap; expect(len("dissolve")).toBeCloseTo(len("fade") * 2); });
   it("overlaps transitions and not cuts", () => {
     const t = buildTimeline([{ duration: 4, transition: "fade" }, { duration: 4, transition: "fade" }, { duration: 4, transition: "cut" }]);
     expect(t.clips.map((c) => c.start)).toEqual([0, 3.5, 7.5]);

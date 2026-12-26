@@ -4,7 +4,7 @@ The app needs a machine that runs continuously, because the worker renders video
 
 ## One server with Docker
 
-Use a server with at least 2 CPU cores, 4 GB of memory and 40 GB of disk.
+Use a server with at least 2 CPU cores, 4 GB of memory and 40 GB of disk. For 4K or H.265, plan 4 cores and 8 GB. [Render times](STUDIO.md#what-a-machine-needs).
 
 1. Point a domain at the server. Install Docker and copy the project there.
 2. Create `.env`:

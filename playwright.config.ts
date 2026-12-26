@@ -5,7 +5,7 @@ const PORT = 3100, url = `http://localhost:${PORT}`;
 export const E2E_ENV = {
   DATABASE_URL: process.env.E2E_DATABASE_URL ?? "postgres://yta:yta@localhost:5432/yta_e2e", ENCRYPTION_KEY: Buffer.alloc(32, 7).toString("base64"),
   APP_URL: url, STORAGE_DIR: "./storage/e2e", SETUP_TOKEN: "e2e-setup-code", PORT: String(PORT), LOG_LEVEL: "error",
-  ANTHROPIC_API_KEY: "", YOUTUBE_API_KEY: "", GOOGLE_CLIENT_ID: "", GOOGLE_CLIENT_SECRET: "", ELEVENLABS_API_KEY: "", OPENAI_API_KEY: "", PEXELS_API_KEY: "", WEBHOOK_URL: "",
+  ANTHROPIC_API_KEY: "", YOUTUBE_API_KEY: "", GOOGLE_CLIENT_ID: "", GOOGLE_CLIENT_SECRET: "", ELEVENLABS_API_KEY: "", OPENAI_API_KEY: "", PEXELS_API_KEY: "", RUNWAYML_API_SECRET: "", GEMINI_API_KEY: "", KLING_API_KEY: "", WEBHOOK_URL: "",
 };
 export default defineConfig({
   testDir: "e2e", timeout: 120_000, expect: { timeout: 30_000 }, workers: 3, retries: 0, reporter: "list",
