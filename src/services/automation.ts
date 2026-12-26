@@ -60,7 +60,7 @@ async function reminders({ job }: JobContext) {
 }
 async function monetizationScan({ job }: JobContext) {
   const { tiers, provenance } = await yppStatus(await getChannel(job.channelId!));
-  const met = tiers.filter((t) => t.numbersMet);
+  const met = tiers.filter((t) => t.numbersMet && !t.joined);
   if (provenance === "live") for (const t of met) await notify(job.channelId, `Your numbers reach the ${t.name.toLowerCase()} thresholds. Check eligibility in YouTube Studio`, "/monetization");
   return met.length ? `Numbers reached: ${met.map((t) => t.name).join(", ")}` : "No threshold reached yet";
 }

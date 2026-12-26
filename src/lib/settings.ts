@@ -2,6 +2,9 @@ import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
 
+/** Empty means: use the rule YouTube publishes for the date, see yppRule in services/money. */
+const orYouTubes = z.preprocess((v) => (v === "" ? null : v), z.coerce.number().min(1).nullable()).default(null);
+
 /** Every adjustable assumption lives here, editable under Settings. */
 export const settingsSchema = z.object({
   llmModel: z.string().min(1).default("claude-opus-5-6"),
@@ -27,11 +30,12 @@ export const settingsSchema = z.object({
     affiliate: 2, sponsorship: 1, products: 1, ease: 2, sustainability: 2,
   }),
   // YPP thresholds, checked against support.google.com/youtube/answer/72851 and /13429240 on 2026-12-25.
+  // The full program's hours and views change by date, so they are only stored when someone sets their own.
   ypp: z.object({
     expandedSubs: z.coerce.number().default(500), expandedUploads: z.coerce.number().default(3),
     expandedHours: z.coerce.number().default(3000), expandedShorts: z.coerce.number().default(3_000_000),
-    fullSubs: z.coerce.number().default(1000), fullHours: z.coerce.number().default(4000),
-    fullShorts: z.coerce.number().default(10_000_000), verifiedOn: z.string().default("2026-12-25"),
+    fullSubs: z.coerce.number().default(1000), fullHours: orYouTubes,
+    fullShorts: orYouTubes, verifiedOn: z.string().default("2026-12-25"),
   }).prefault({}),
   fxToUsd: z.record(z.string(), z.coerce.number().positive()).default({ USD: 1 }),
   fxUpdatedAt: z.string().default(""),

@@ -5,7 +5,7 @@ import { z } from "zod";
 import { db, schema } from "@/db";
 import { saveCredential } from "@/lib/credentials";
 import { addDays, isoDay } from "@/lib/format";
-import { saveSettings, settingsSchema } from "@/lib/settings";
+import { getSettings, saveSettings, settingsSchema } from "@/lib/settings";
 import { integrationStatuses, testIntegration } from "@/providers/integrations";
 import { asData, generate, research } from "@/providers/llm";
 import { generateImage, searchStock } from "@/providers/media";
@@ -127,9 +127,33 @@ describe("money", () => {
   });
   it("needs subscribers plus one of the two watch thresholds", () => {
     const y = settingsSchema.parse({}).ypp;
-    expect(yppProgress({ subs: 600, watchHours: 100, shorts90: 3_000_000, uploads90: 3 }, y).map((t) => t.numbersMet)).toEqual([true, false]);
-    expect(yppProgress({ subs: 1200, watchHours: 4100, shorts90: null, uploads90: 0 }, y).map((t) => t.numbersMet)).toEqual([false, true]);
-    expect(yppProgress({ subs: null, watchHours: null, shorts90: null, uploads90: null }, y)[0].must[0]).toMatchObject({ met: false, have: null });
+    expect(yppProgress({ subs: 600, watchHours: 100, shorts90: 3_000_000, uploads90: 3 }, y, "2027-01-31").map((t) => t.numbersMet)).toEqual([true, false]);
+    expect(yppProgress({ subs: 1200, watchHours: 4100, shorts90: null, uploads90: 0 }, y, "2027-01-31").map((t) => t.numbersMet)).toEqual([false, true]);
+    expect(yppProgress({ subs: null, watchHours: null, shorts90: null, uploads90: null }, y, "2027-01-31")[0].must[0]).toMatchObject({ met: false, have: null });
+  });
+  it("raises the ad revenue numbers for new applicants on February 1, 2027", () => {
+    const y = settingsSchema.parse({}).ypp, hours = { subs: 1200, watchHours: 5000, shorts90: null, uploads90: 3 }, shorts = { subs: 1200, watchHours: null, shorts90: 12_000_000, uploads90: 3 };
+    for (const i of [hours, shorts]) {
+      expect(yppProgress(i, y, "2027-01-31").map((t) => t.numbersMet)).toEqual([true, true]);
+      expect(yppProgress(i, y, "2027-02-01").map((t) => t.numbersMet)).toEqual([true, false]);
+    }
+    expect(yppProgress(hours, y, "2027-02-01")[1].either.map((b) => b.need)).toEqual([8000, 20_000_000]);
+    expect(yppProgress({ ...hours, watchHours: 8000 }, y, "2027-02-01")[1].numbersMet).toBe(true);
+  });
+  it("keeps members in after the change, and the owner's own numbers", () => {
+    const y = settingsSchema.parse({}).ypp, low = { subs: 1200, watchHours: 5000, shorts90: null, uploads90: 0 };
+    expect(yppProgress(low, y, "2027-02-01", "full").map((t) => t.joined)).toEqual([true, true]);
+    expect(yppProgress(low, y, "2027-02-01", "expanded").map((t) => t.joined)).toEqual([true, false]);
+    const own = settingsSchema.parse({ ypp: { fullHours: "4500", fullShorts: "" } }).ypp;
+    expect(own).toMatchObject({ fullHours: 4500, fullShorts: null });
+    expect(yppProgress(low, own, "2027-02-01")[1].either.map((b) => b.need)).toEqual([4500, 20_000_000]);
+  });
+  it("clears old default numbers when upgrading, but not chosen ones", async () => {
+    const sql = readFileSync("drizzle/0001_ypp_joined.sql", "utf8").split("--> statement-breakpoint").slice(1);
+    const run = async (ypp: object) => { await saveSettings({ ypp }); for (const q of sql) await db.execute(q); return (await getSettings()).ypp; };
+    expect(await run({ fullHours: 4000, fullShorts: 10_000_000 })).toMatchObject({ fullHours: null, fullShorts: null, fullSubs: 1000 });
+    expect(await run({ fullHours: 6000, fullShorts: 15_000_000 })).toMatchObject({ fullHours: 6000, fullShorts: 15_000_000 });
+    await saveSettings({ ypp: {} });
   });
   it("matches affiliate links on whole terms", async () => {
     const c = await makeChannel();

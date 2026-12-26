@@ -37,3 +37,16 @@ test("saves the app's assumptions", async ({ page }) => {
   await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
   await page.reload(); await page.getByRole("main").getByText("App settings and assumptions").click(); await expect(page.getByRole("main").getByLabel("AI price, output")).toHaveValue("21.5");
 });
+
+test("the partner program follows the channel's status", async ({ page }) => {
+  const status = async (label: string) => {
+    await page.goto("/settings"); await page.getByLabel("YouTube Partner Program").selectOption({ label });
+    await page.getByRole("button", { name: "Save channel" }).click(); await expect(page.getByText("Saved", { exact: true }).first()).toBeVisible();
+    await page.goto("/monetization?view=ypp");
+  };
+  await status("In the full program, with ads");
+  await expect(page.getByText("You're in", { exact: true })).toHaveCount(2);
+  await status("Not in it yet");
+  await expect(page.getByText("You're in", { exact: true })).toHaveCount(0);
+  await expect(page.getByText("and one of these two")).toHaveCount(2);
+});
