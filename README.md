@@ -12,7 +12,7 @@ It works without any account or key. Whatever it can't really do yet is marked *
 - [Everyday use](#everyday-use)
 - [What it doesn't do](#what-it-doesnt-do)
 - [Troubleshooting](#troubleshooting)
-- More: [architecture and database](docs/ARCHITECTURE.md), [integrations](docs/INTEGRATIONS.md), [deployment and backups](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [roadmap](docs/ROADMAP.md)
+- More: [cinematic studio](docs/STUDIO.md), [architecture and database](docs/ARCHITECTURE.md), [integrations](docs/INTEGRATIONS.md), [deployment and backups](docs/DEPLOYMENT.md), [security](docs/SECURITY.md), [testing](docs/TESTING.md), [roadmap](docs/ROADMAP.md)
 
 ## Set it up on your computer
 
@@ -128,6 +128,7 @@ The app has no fee. These are the possible costs. Check each provider's current 
 | Anthropic Claude | Pay per use. Settings shows the tokens used and an estimate for this month |
 | ElevenLabs | Free tier. **Commercial use needs a paid plan** |
 | OpenAI Images | Pay per picture |
+| AI video clips: Runway, Google Veo, Kling | Pay per second, about $0.05 to $0.40. Optional, and limited to $10 a month until you change it. [Details](docs/STUDIO.md#ai-video-clips) |
 | Server | From nothing on your own computer to the price of a small virtual server. Rendering needs CPU: 2 cores and 4 GB of memory is a sensible minimum |
 | Object storage, domain | Optional |
 
@@ -138,10 +139,11 @@ Scheduled workflows use AI credit each time they run. All of them are off until 
 1. **Niche research.** Compare options on twelve criteria and approve one. Each score says whether it is measured, estimated or simulated.
 2. **Content ideas** and **calendar.** Generate or write ideas, approve the good ones, plan 30, 60 or 90 days.
 3. **Scriptwriter.** Generate a scene-by-scene draft or write your own. Add what only you can say, run the fact check, deal with each open claim, approve.
-4. **Video production.** Give scenes your own files, licensed stock or built-in graphics. Every file needs a stated licence. Render.
-5. **Thumbnail studio** and **SEO optimizer.**
-6. **Publishing manager.** Run the policy check, read it, approve. Then upload, schedule, or download the package.
-7. **Analytics, reports, monetization.** See what happened and record what you really earned.
+4. **Cinematic studio.** Choose an opening, direct each scene, approve the storyboard, arrange the timeline, set the look and sound. [How it works](docs/STUDIO.md)
+5. **Video production.** Give scenes your own files, licensed stock or built-in graphics. Every file needs a stated licence. Render, then read the quality report in the studio.
+6. **Thumbnail studio** and **SEO optimizer.**
+7. **Publishing manager.** Run the policy check, read it, approve. Then upload, schedule, or download the package.
+8. **Analytics, reports, monetization.** See what happened and record what you really earned.
 
 Owners can do everything. Editors prepare, but can't approve or publish. Viewers only read.
 
@@ -149,8 +151,9 @@ Owners can do everything. Editors prepare, but can't approve or publish. Viewers
 
 - Upload without approval, buy views, automate comments or fake engagement. There is no code for any of these.
 - Copy other channels. Competitor data comes only from YouTube's official API or your own notes.
+- Promise that a video looks or performs like someone else's. The quality report finds technical faults, and you judge the rest.
 - Clone voices. It lists the voices in your ElevenLabs account, and you confirm that you may use them.
-- Generate AI video clips, or connect directly to Canva, Descript, affiliate networks, payment or email services. Upload files made elsewhere, use the tracked links, or use the webhook.
+- Connect directly to Canva, Descript, affiliate networks, payment or email services. Upload files made elsewhere, use the tracked links, or use the webhook.
 - Show impressions, click-through rate or returning viewers live. YouTube's API doesn't offer them. Import the CSV export from YouTube Studio for the first two.
 - Judge the law. The policy check helps you notice problems. It isn't legal advice or a guarantee.
 
@@ -163,6 +166,7 @@ Owners can do everything. Editors prepare, but can't approve or publish. Viewers
 | "Authentication required" for YouTube | Press Connect again. In Testing mode Google ends access every seven days |
 | Uploaded video stays private | Your Google project isn't audited yet. See the note above |
 | "Today's YouTube API limit is used up" | It resets at midnight Pacific Time. Raise the limit in App settings only if Google raised yours |
+| Paid clips are locked, a clip has no clear answer, or a 4K render stops | See [studio troubleshooting](docs/STUDIO.md#troubleshooting) |
 | Render fails, mentions `flite` or `ass` | Your FFmpeg lacks them. Press Test next to FFmpeg, then install Ubuntu's build or use Docker |
 | Saved keys can't be read | `ENCRYPTION_KEY` changed. Put the old one back, or enter the keys again |
 | Forgot the owner password | On the server: `npm run user:password -- you@example.com` |

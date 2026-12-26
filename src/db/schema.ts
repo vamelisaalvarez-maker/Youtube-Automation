@@ -1,10 +1,11 @@
 import { sql } from "drizzle-orm";
 import {
-  bigint, boolean, date, doublePrecision, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid,
+  bigint, boolean, date, doublePrecision, index, integer, jsonb, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid, type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 import type {
-  Brand, Brief, CampaignStats, ComplianceFinding, FactCheck, NicheEvidence, NicheProfile, ReportBody, ScoreEntry, ScriptContent, ThumbConcept, TextTrack,
+  Brand, Brief, CampaignStats, ComplianceFinding, FactCheck, NicheEvidence, NicheProfile, QcReport, RenderSpec, ReportBody, ScoreEntry, ScriptContent, ThumbConcept, TextTrack,
 } from "@/lib/types";
+import type { Plan } from "@/lib/cinema";
 
 /** Where a value came from. Shown next to the value everywhere in the UI. */
 export type Provenance = "live" | "estimate" | "simulated" | "manual";
@@ -153,6 +154,10 @@ export const items = pgTable("content_items", {
   status: text("status").$type<ItemStatus>().notNull().default("idea"),
   plannedFor: date("planned_for"),
   brief: jsonb("brief").$type<Brief>().notNull(),
+  /** How the video is produced. Read it with planOf(), which fills in defaults. */
+  plan: jsonb("plan").$type<Partial<Plan>>(),
+  /** The long video a Short was cut from. */
+  sourceItemId: uuid("source_item_id").references((): AnyPgColumn => items.id, { onDelete: "set null" }),
   provenance: prov(),
   createdAt: created(),
   updatedAt: updated(),
@@ -186,6 +191,10 @@ export const assets = pgTable("assets", {
   sourceUrl: text("source_url"),
   aiGenerated: boolean("ai_generated").notNull().default(false),
   realisticAi: boolean("realistic_ai").notNull().default(false),
+  /** Made by a stand-in for a provider that isn't connected. Can never be published. */
+  simulated: boolean("simulated").notNull().default(false),
+  width: integer("width"),
+  height: integer("height"),
   createdAt: created(),
 }, (t) => [index("assets_channel").on(t.channelId, t.kind)]);
 
@@ -205,9 +214,49 @@ export const renders = pgTable("renders", {
   usedAssetIds: jsonb("used_asset_ids").$type<string[]>().notNull().default([]),
   voiceProvider: text("voice_provider"),
   simulated: boolean("simulated").notNull().default(false),
+  /** Set for a preview of one scene. */
+  scene: integer("scene"),
+  spec: jsonb("spec").$type<RenderSpec>(),
+  qc: jsonb("qc").$type<QcReport>(),
   error: text("error"),
   createdAt: created(),
 }, (t) => [index("renders_item").on(t.itemId)]);
+
+/** Every request to a paid or simulated generator. The key stops the same request from being paid for twice. */
+export const generations = pgTable("generations", {
+  id: id(),
+  channelId: uuid("channel_id").notNull().references(() => channels.id, { onDelete: "cascade" }),
+  itemId: uuid("item_id").references(() => items.id, { onDelete: "set null" }),
+  scene: integer("scene"),
+  kind: text("kind").$type<"video" | "image" | "voice">().notNull(),
+  provider: text("provider").notNull(),
+  model: text("model").notNull(),
+  requestKey: text("request_key").notNull(),
+  request: jsonb("request").$type<Record<string, unknown>>().notNull(),
+  /** "unknown": the request left, but no answer came back, so it may have been charged. Never sent again by itself. */
+  status: text("status").$type<"queued" | "submitting" | "running" | "succeeded" | "failed" | "unknown">().notNull().default("queued"),
+  providerJobId: text("provider_job_id"),
+  estimateUsd: doublePrecision("estimate_usd").notNull().default(0),
+  actualUsd: doublePrecision("actual_usd"),
+  simulated: boolean("simulated").notNull().default(false),
+  assetId: uuid("asset_id").references(() => assets.id, { onDelete: "set null" }),
+  storageKey: text("storage_key"),
+  meta: jsonb("meta").$type<Record<string, unknown>>(),
+  error: text("error"),
+  createdAt: created(),
+  updatedAt: updated(),
+}, (t) => [index("generations_item").on(t.itemId, t.createdAt), index("generations_created").on(t.createdAt), uniqueIndex("generations_open").on(t.channelId, t.requestKey).where(sql`status not in ('failed')`)]);
+
+/** People, places and things that must look the same in every scene. */
+export const references = pgTable("visual_references", {
+  id: id(),
+  channelId: uuid("channel_id").notNull().references(() => channels.id, { onDelete: "cascade" }),
+  kind: text("kind").$type<"character" | "location" | "object" | "style">().notNull(),
+  name: text("name").notNull(),
+  description: text("description").notNull(),
+  assetId: uuid("asset_id").references(() => assets.id, { onDelete: "set null" }),
+  createdAt: created(),
+}, (t) => [index("references_channel").on(t.channelId)]);
 
 export const thumbnails = pgTable("thumbnails", {
   id: id(),
@@ -250,7 +299,7 @@ export const complianceChecks = pgTable("compliance_checks", {
 export const approvals = pgTable("approvals", {
   id: id(),
   itemId: uuid("item_id").notNull().references(() => items.id, { onDelete: "cascade" }),
-  kind: text("kind").$type<"script" | "publish">().notNull(),
+  kind: text("kind").$type<"script" | "storyboard" | "publish">().notNull(),
   subjectHash: text("subject_hash").notNull(),
   userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
   note: text("note").notNull().default(""),

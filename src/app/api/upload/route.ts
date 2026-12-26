@@ -33,7 +33,7 @@ export const POST = (req: Request) => guard(req, "editor", async (user) => {
     const cap = new Transform({ transform(c, _e, cb) { n += c.length; cb(n > MAX_UPLOAD ? new UserError("Files can be up to 500 MB.") : null, c); } });
     await pipeline(Readable.fromWeb(req.body as never), cap, createWriteStream(file));
     const a = await storeFile(file, { channelId: d.channel, itemId: d.item ?? null, name: d.name, source: "Upload", license: LICENSES[d.license], attribution: d.attribution, aiGenerated: d.ai !== "no", realisticAi: d.ai === "realistic", audioKind: d.audioKind });
-    if (d.item && d.scene != null && d.slot) await attachToScene(d.channel, d.item, d.scene, d.slot, a.id, user.name);
+    if (d.item && d.scene != null && d.slot) await attachToScene(d.channel, d.item, d.scene, d.slot, a.id);
     await record({ channelId: d.channel, itemId: d.item, userId: user.id, actor: user.name, action: "changed", summary: `Uploaded "${d.name}" (${LICENSES[d.license].toLowerCase()})` });
     return Response.json({ id: a.id, kind: a.kind });
   } finally { await rm(dir, { recursive: true, force: true }); }

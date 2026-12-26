@@ -1,4 +1,4 @@
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { db, schema } from "@/db";
 import { sha256 } from "@/lib/crypto";
 import { env } from "@/lib/env";
@@ -7,7 +7,6 @@ import type { VideoInsert } from "@/providers/youtube";
 import { getChannel, getItem } from "./channels";
 import { getMetadata } from "./seo";
 import { isScriptApproved, latestScript } from "./scripts";
-import { inArray } from "drizzle-orm";
 
 export const affiliateUrl = (slug: string, itemId?: string) => `${env().APP_URL}/go/${slug}${itemId ? `?v=${itemId}` : ""}`;
 export const AFFILIATE_DISCLOSURE = "Some links below are affiliate links. If you buy through them, I may earn a commission at no extra cost to you.";
@@ -27,7 +26,7 @@ export function composeDescription(p: { body: string; chapters: { at: number; ti
 export async function loadPackage(channelId: string, itemId: string) {
   const [channel, item, script, meta] = await Promise.all([getChannel(channelId), getItem(channelId, itemId), latestScript(itemId), getMetadata(itemId)]);
   const [[render], [thumbnail], links, sponsors] = await Promise.all([
-    db.select().from(schema.renders).where(and(eq(schema.renders.itemId, itemId), eq(schema.renders.quality, "final"), eq(schema.renders.status, "ready"))).orderBy(desc(schema.renders.createdAt)).limit(1),
+    db.select().from(schema.renders).where(and(eq(schema.renders.itemId, itemId), eq(schema.renders.quality, "final"), isNull(schema.renders.scene), eq(schema.renders.status, "ready"))).orderBy(desc(schema.renders.createdAt)).limit(1),
     db.select().from(schema.thumbnails).where(and(eq(schema.thumbnails.itemId, itemId), eq(schema.thumbnails.selected, true))).limit(1),
     db.select({ l: schema.affiliateLinks }).from(schema.itemAffiliates).innerJoin(schema.affiliateLinks, eq(schema.affiliateLinks.id, schema.itemAffiliates.linkId)).where(and(eq(schema.itemAffiliates.itemId, itemId), eq(schema.affiliateLinks.active, true))).orderBy(schema.affiliateLinks.slug),
     db.select().from(schema.sponsors).where(eq(schema.sponsors.itemId, itemId)),

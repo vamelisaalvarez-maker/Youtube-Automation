@@ -5,6 +5,8 @@ import { db, schema } from "@/db";
 /** Empty means: use the rule YouTube publishes for the date, see yppRule in services/money. */
 const orYouTubes = z.preprocess((v) => (v === "" ? null : v), z.coerce.number().min(1).nullable()).default(null);
 
+const zPrice = (n: number) => z.coerce.number().min(0).default(n);
+
 /** Every adjustable assumption lives here, editable under Settings. */
 export const settingsSchema = z.object({
   llmModel: z.string().min(1).default("claude-opus-5-6"),
@@ -36,6 +38,17 @@ export const settingsSchema = z.object({
     expandedHours: z.coerce.number().default(3000), expandedShorts: z.coerce.number().default(3_000_000),
     fullSubs: z.coerce.number().default(1000), fullHours: orYouTubes,
     fullShorts: orYouTubes, verifiedOn: z.string().default("2026-12-25"),
+  }).prefault({}),
+  // Spending limits for paid generators, in USD. Nothing paid ever starts without a person pressing a button that shows the price.
+  budget: z.object({
+    monthlyUsd: z.coerce.number().min(0).default(10), perVideoUsd: z.coerce.number().min(0).default(5), dailyClips: z.coerce.number().int().min(0).default(10), dailyImages: z.coerce.number().int().min(0).default(30),
+    /** Clips up to this price may be made before the storyboard is approved. */
+    beforeApprovalUsd: z.coerce.number().min(0).default(0), ownerOverUsd: z.coerce.number().min(0).default(2), prefer: z.enum(["free", "paid"]).default("free"),
+  }).prefault({}),
+  // USD. Runway and Kling: their own price pages. Google, OpenAI and ElevenLabs: secondary sources or an estimate. All read on 2026-12-26.
+  prices: z.object({
+    "runway:gen4.5": zPrice(0.12), "runway:gen4_turbo": zPrice(0.05), "veo:veo-3.1-generate-preview": zPrice(0.4), "veo:veo-3.1-fast-generate-preview": zPrice(0.12), "veo:veo-3.1-lite-generate-preview": zPrice(0.08),
+    "kling:kling-3.0-turbo": zPrice(0.14), image: zPrice(0.04), voicePer1k: zPrice(0.1), storageGbMonth: zPrice(0),
   }).prefault({}),
   fxToUsd: z.record(z.string(), z.coerce.number().positive()).default({ USD: 1 }),
   fxUpdatedAt: z.string().default(""),

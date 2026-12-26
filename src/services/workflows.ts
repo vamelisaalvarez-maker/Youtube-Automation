@@ -47,5 +47,6 @@ export const runWorkflow = (channelId: string, type: string, requestedBy?: strin
 export const JOB_NAMES: Record<string, string> = {
   "niche.discover": "Niche research", "strategy.draft": "Channel strategy", "ideas.generate": "Ideas", "calendar.fill": "Calendar plan", "script.generate": "Script", "script.factcheck": "Fact check", render: "Video render",
   "thumbnails.generate": "Thumbnails", "seo.generate": "Titles and description", "compliance.run": "Pre-publication check", "publish.upload": "YouTube upload", "publish.status": "YouTube status check", "sponsor.research": "Sponsor research",
+  "storyboard.direct": "Shot direction", "story.hooks": "Openings", "clip.generate": "Video clip", "broll.match": "Footage suggestions", "shorts.find": "Shorts search", "qc.run": "Quality check",
   ...Object.fromEntries(Object.entries(WORKFLOWS).map(([k, w]) => [k, w.name])),
 };

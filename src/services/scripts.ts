@@ -1,6 +1,7 @@
 import { desc, eq, max } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema } from "@/db";
+import { GRADES, graphicSchema, layerSchema, shotSchema, type BrollMatch, type Grade } from "@/lib/cinema";
 import { record } from "@/lib/activity";
 import { sha256 } from "@/lib/crypto";
 import { UserError } from "@/lib/errors";
@@ -20,6 +21,8 @@ export const sceneSchema = z.object({
   heading: z.string().max(200), section: z.string().max(80), narration: z.string().max(6000), onScreenText: z.array(z.string().max(200)).max(8), visual: z.enum(VISUALS),
   footage: z.string().max(1000), visualPrompt: z.string().max(2000), sfx: z.string().max(200), editing: z.string().max(1000), transition: z.enum(TRANSITIONS),
   assetId: z.uuid().nullish(), voiceAssetId: z.uuid().nullish(), sfxAssetId: z.uuid().nullish(),
+  shot: shotSchema.nullish(), hold: z.number().min(0).max(120).nullish(), focus: z.object({ x: z.number().min(0).max(1), y: z.number().min(0).max(1) }).nullish(), trim: z.number().min(0).max(3600).nullish(),
+  grade: z.enum(Object.keys(GRADES) as [Grade, ...Grade[]]).nullish(), layers: z.array(layerSchema).max(12).optional(), graphics: z.array(graphicSchema).max(6).optional(), matches: z.array(z.custom<BrollMatch>((v) => !!v && typeof v === "object")).max(12).optional(), approved: z.string().max(80).nullish(),
 });
 export const contentSchema = z.object({
   hook: z.string().max(1000), scenes: z.array(sceneSchema).min(1).max(80), music: z.string().max(300), engagementPrompt: z.string().max(500), cta: z.string().max(500),

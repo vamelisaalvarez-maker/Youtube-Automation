@@ -28,7 +28,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
             </Dialog>
             <div className="ml-auto flex items-center gap-1 sm:gap-2">
               <WorkerState />
-              <Dialog className="btn btn-quiet relative" title="Notifications" label={<><Bell className="size-4.5" /><span className="sr-only">Notifications</span>{unread > 0 && <span className="absolute top-0.5 right-0.5 rounded-full bg-accent px-1 text-[0.65rem] leading-4 font-bold text-[#1a1705]">{unread > 99 ? "99+" : unread}</span>}</>}>
+              <Dialog className="btn btn-quiet relative" title="Notifications" label={<><Bell className="size-4.5" /><span className="sr-only">Notifications</span>{unread > 0 && <span className="absolute top-0.5 right-0.5 rounded-full bg-accent px-1 text-[0.65rem] leading-4 font-bold text-[#2b0519]">{unread > 99 ? "99+" : unread}</span>}</>}>
                 {notes.length ? <><ul className="divide-y divide-line">{notes.map((x) => <li key={x.id} className="py-2.5"><Link href={x.href} className={`hover:underline ${x.readAt ? "text-muted" : "font-medium"}`}>{x.title}</Link><div className="text-xs text-muted">{showTime(x.createdAt)}</div></li>)}</ul>{unread > 0 && <div className="mt-3"><ActionButton action={markRead}>Mark all as read</ActionButton></div>}</> : <p className="text-muted">Nothing yet. Finished work and reminders appear here.</p>}
               </Dialog>
               <span className="hidden text-sm text-muted md:inline">{user.name}</span>

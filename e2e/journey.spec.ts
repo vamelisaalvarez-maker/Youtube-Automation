@@ -51,7 +51,31 @@ test("needs a real, checked script before approval", async () => {
   await page.getByRole("button", { name: "Approve script" }).click();
   await page.getByRole("link", { name: "Make the video" }).click();
 });
+test("directs the storyboard, edits the timeline and sets the look in the studio", async () => {
+  const id = itemId(), main = page.getByRole("main"), go = (v: string) => page.goto(`/studio?item=${id}&view=${v}`), said = (t: string | RegExp) => expect(page.getByText(t).first()).toBeVisible({ timeout: 60_000 });
+  await go("board"); await expect(main.getByRole("button", { name: "Approve storyboard" })).toBeDisabled();
+  await main.getByRole("button", { name: "Direct all scenes" }).click();
+  await expect(main.getByRole("button", { name: "Direct all again" })).toBeVisible({ timeout: 60_000 }); await settled();
+  await main.getByLabel("What we see").fill("Hands sort loose papers into one folder on a desk"); await main.getByRole("combobox", { name: "Shot", exact: true }).selectOption("aerial"); await main.getByRole("button", { name: "Save direction" }).click();
+  await expect(main.locator('a[aria-current="true"]')).toContainText("aerial");
+  await main.getByRole("button", { name: "Approve storyboard" }).click(); await expect(main.getByText("You approved this version")).toBeVisible();
+  await shot("studio-board");
+
+  // The free, built-in generator makes a real clip and puts it in the scene.
+  await page.goto(`/studio?item=${id}&view=board&scene=2`);
+  await main.getByRole("combobox", { name: "Made by" }).selectOption("local:backdrop");
+  await main.getByRole("button", { name: "Make clip" }).click(); await expect(main.locator('a[aria-current="true"]')).toContainText("Has footage", { timeout: 60_000 });
+  await go("timeline"); const save = main.getByRole("button", { name: "Save timeline" }); await expect(save).toBeDisabled();
+  await main.getByLabel("How it enters").selectOption("dip"); await main.getByRole("button", { name: "Add graphic" }).click(); await main.getByLabel("Graphic 1 text").fill("One folder"); await shot("studio-timeline");
+  await save.click(); await said("Everything is saved"); await page.reload(); await expect(main.getByLabel("Graphic 1 text")).toHaveValue("One folder"); await expect(main.getByLabel("How it enters")).toHaveValue("dip");
+
+  await go("sound"); await main.getByRole("listitem").filter({ hasText: "Documentary" }).getByRole("button", { name: "Apply" }).click(); await expect(main.getByText("In use")).toBeVisible({ timeout: 60_000 });
+  await main.getByRole("combobox", { name: "Frames a second" }).selectOption("30"); await main.getByRole("button", { name: "Save look and sound" }).click(); await settled(); await page.reload(); await expect(main.getByRole("combobox", { name: "Frames a second" })).toHaveValue("30");
+  await shot("studio-sound");
+  await page.goto(`/production?item=${id}`);
+});
 test("uploads a visual with stated rights and renders the video", async () => {
+  test.setTimeout(300_000); // A real 1080p render, which a small CI machine needs minutes for.
   await page.getByRole("button", { name: "Upload" }).first().click();
   const d = page.locator("dialog[open]");
   await d.locator('input[type="file"]').setInputFiles({ name: "folder.png", mimeType: "image/png", buffer: await page.screenshot() });
@@ -60,10 +84,17 @@ test("uploads a visual with stated rights and renders the video", async () => {
   await expect(page.getByRole("combobox", { name: "Visual" })).toHaveValue(/.{36}/);
   await page.getByRole("button", { name: "Render video" }).click();
   const video = page.locator('video[src*="/render/"]');
-  await expect(video).toBeVisible({ timeout: 100_000 });
+  await expect(video).toBeVisible({ timeout: 240_000 });
   await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.duration)).toBeGreaterThan(5);
   await expect.poll(async () => (await page.request.get((await video.getAttribute("src"))!, { headers: { range: "bytes=0-99" } })).status()).toBe(206);
   await shot("production");
+});
+test("measures the finished file", async () => {
+  const id = itemId(), main = page.getByRole("main"); await page.goto(`/studio?item=${id}&view=quality`);
+  await expect(main.getByRole("heading", { name: "Measured" })).toBeVisible(); await expect(main.getByText("Only a person can judge")).toBeVisible(); await shot("studio-quality");
+  await page.goto(`/studio?item=${id}`); await expect(main.locator('video[src*="/render/"]')).toBeVisible(); await shot("studio-overview");
+  for (const v of ["shorts", "story", "costs"]) { await page.goto(`/studio?item=${id}&view=${v}`); if (v === "shorts" && (await main.getByRole("button", { name: "Find parts" }).count())) { await main.getByRole("button", { name: "Find parts" }).click(); await settled(); } if (v === "story") { await main.getByRole("button", { name: "Write openings" }).click(); await expect(main.getByRole("button", { name: "Write new openings" })).toBeVisible({ timeout: 60_000 }); } await shot(`studio-${v}`); }
+  await page.goto(`/production?item=${id}`);
 });
 test("makes a thumbnail and the details", async () => {
   const id = itemId();
@@ -75,7 +106,7 @@ test("makes a thumbnail and the details", async () => {
   await page.goto(`/seo?item=${id}`);
   await page.getByRole("button", { name: "Write title and description" }).click();
   await page.getByRole("main").getByLabel("Title", { exact: false }).first().waitFor({ timeout: 60_000 });
-  await page.locator('input[name="title"]').fill("Sort a messy folder in nine minutes");
+  await page.getByRole("main").locator('input[name="title"]').fill("Sort a messy folder in nine minutes");
   await page.locator('textarea[name="description"]').fill("Follow along and sort one messy folder. I show the order I use, what I skip, and how long each part took on my own laptop. No extra software is needed.");
   await page.locator('textarea[name="pinnedComment"]').fill("Which folder will you sort first?"); await page.locator('textarea[name="endScreen"]').fill("Another short tidy-up");
   await page.getByRole("button", { name: "Save details" }).click();
@@ -100,7 +131,7 @@ test("publishes only after an explicit approval of this version", async () => {
   expect(zip.status()).toBe(200); expect((await zip.body()).subarray(0, 2).toString()).toBe("PK");
 
   // Any later change voids the approval.
-  await page.goto(`/seo?item=${id}`); await page.locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
+  await page.goto(`/seo?item=${id}`); await page.getByRole("main").locator('input[name="title"]').fill("Sort one messy folder in nine minutes"); await page.getByRole("button", { name: "Save details" }).click(); await expect(page.getByRole("main").getByText("Saved", { exact: true })).toBeVisible();
   expect((await page.request.get(`/api/export/${id}?channel=${channel}`)).status()).toBe(400);
   await page.goto(`/publishing?item=${id}`); await page.getByRole("button", { name: "Run the check" }).click(); await expect(page.getByRole("button", { name: "Approve for publishing" })).toBeEnabled({ timeout: 60_000 });
   await page.getByRole("main").getByLabel(/I have read every point/).check(); await page.getByRole("button", { name: "Approve for publishing" }).click();

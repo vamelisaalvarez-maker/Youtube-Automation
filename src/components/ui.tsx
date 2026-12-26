@@ -59,11 +59,11 @@ export function Tabs({ items, active }: { items: { href: string; label: string; 
 }
 
 const STEPS = [
-  { href: "/scripts", label: "Script", from: "script_approved" }, { href: "/production", label: "Video", from: "video_ready" }, { href: "/thumbnails", label: "Thumbnail", from: null },
+  { href: "/scripts", label: "Script", from: "script_approved" }, { href: "/studio", label: "Storyboard", from: null }, { href: "/production", label: "Video", from: "video_ready" }, { href: "/thumbnails", label: "Thumbnail", from: null },
   { href: "/seo", label: "Title and description", from: null }, { href: "/publishing", label: "Review and publish", from: "published" },
 ] as const;
 /** The signal path: which video you're on, and where it stands. */
-export function Pipeline({ items, current, page, done }: { items: { id: string; title: string; status: ItemStatus }[]; current: { id: string; title: string; status: ItemStatus }; page: string; done?: { thumbnail?: boolean; seo?: boolean } }) {
+export function Pipeline({ items, current, page, done }: { items: { id: string; title: string; status: ItemStatus }[]; current: { id: string; title: string; status: ItemStatus }; page: string; done?: { thumbnail?: boolean; seo?: boolean; storyboard?: boolean } }) {
   const at = ITEM_STATUSES.indexOf(current.status);
   return (
     <div className="panel mb-6 p-3 sm:p-4">
@@ -72,9 +72,9 @@ export function Pipeline({ items, current, page, done }: { items: { id: string; 
         <select id="pick" name="item" defaultValue={current.id} key={current.id} className="input min-w-0 basis-full sm:max-w-xl sm:flex-1 sm:basis-0">{items.map((i) => <option key={i.id} value={i.id}>{i.title}</option>)}</select>
         <button className="btn">Open</button><Status s={current.status} />
       </form>
-      <nav aria-label="Production steps" className="mt-3 grid grid-cols-5 gap-1">
+      <nav aria-label="Production steps" className="mt-3 grid grid-cols-3 gap-x-1 gap-y-2 sm:grid-cols-6">
         {STEPS.map((s) => {
-          const ok = s.from ? at >= ITEM_STATUSES.indexOf(s.from) : s.href === "/seo" ? done?.seo : done?.thumbnail, here = s.href === page;
+          const ok = s.from ? at >= ITEM_STATUSES.indexOf(s.from) : s.href === "/seo" ? done?.seo : s.href === "/studio" ? done?.storyboard : done?.thumbnail, here = s.href === page;
           return <Link key={s.href} href={`${s.href}?item=${current.id}`} aria-current={here ? "step" : undefined} className={`group border-t-[3px] pt-1.5 text-xs sm:text-sm ${here ? "border-accent font-semibold text-ink" : ok ? "border-live text-muted hover:text-ink" : "border-line text-muted hover:text-ink"}`}>{s.label}{ok && <span className="sr-only"> (done)</span>}</Link>;
         })}
       </nav>

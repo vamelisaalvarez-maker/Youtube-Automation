@@ -168,18 +168,18 @@ export const resolveClaimAction = channelAction("editor", zItem.extend({ index: 
 export const approveScriptAction = channelAction("editor", zItem, async (v, { user, channel }) => { await approveScript(channel.id, v.itemId, user); return "Script approved. Next: make the video."; });
 
 export const renderAction = channelAction("editor", zItem.extend({ aspect: renderOptions.shape.aspect, quality: renderOptions.shape.quality, burnCaptions: zBool, introOutro: zBool, music: z.string().max(100) }), itemJob("render", "Rendering"));
-export const attachAction = channelAction("editor", zItem.extend({ scene: z.coerce.number().int().min(0), slot: z.enum(["assetId", "voiceAssetId", "sfxAssetId"]), assetId: zOptional(zId) }), async (v, { user, channel }) => { await attachToScene(channel.id, v.itemId, v.scene, v.slot, v.assetId ?? null, user.name); return v.assetId ? "Added to the scene" : "Removed from the scene"; });
-export const generateImageAction = channelAction("editor", zItem.extend({ scene: zOptional(z.coerce.number().int().min(0)), prompt: zText(2000), portrait: zBool, realistic: zBool }), async (v, { user, channel }) => {
+export const attachAction = channelAction("editor", zItem.extend({ scene: z.coerce.number().int().min(0), slot: z.enum(["assetId", "voiceAssetId", "sfxAssetId"]), assetId: zOptional(zId) }), async (v, { channel }) => { await attachToScene(channel.id, v.itemId, v.scene, v.slot, v.assetId ?? null); return v.assetId ? "Added to the scene" : "Removed from the scene"; });
+export const generateImageAction = channelAction("editor", zItem.extend({ scene: zOptional(z.coerce.number().int().min(0)), prompt: zText(2000), portrait: zBool, realistic: zBool, take: zBool }), async (v, { user, channel }) => {
   await getItem(channel.id, v.itemId);
   if (!(await allow(`image:${channel.id}`, 60, 3600))) throw new UserError("60 images were made in the last hour. Wait a little, to keep costs under control.");
-  const a = await addGeneratedImage(channel.id, v.itemId, v.prompt, v.portrait, v.realistic);
-  if (v.scene != null) await attachToScene(channel.id, v.itemId, v.scene, "assetId", a.id, user.name);
+  const a = await addGeneratedImage(channel.id, v.itemId, v, user.role);
+  if (v.scene != null) await attachToScene(channel.id, v.itemId, v.scene, "assetId", a.id);
   return "Image added";
 });
-export const addStockAction = channelAction("editor", zItem.extend({ scene: zOptional(z.coerce.number().int().min(0)), provider: z.enum(["pexels", "openverse"]), q: zText(200), kind: z.enum(["image", "video"]), portrait: zBool, id: zText(100) }), async (v, { user, channel }) => {
+export const addStockAction = channelAction("editor", zItem.extend({ scene: zOptional(z.coerce.number().int().min(0)), provider: z.enum(["pexels", "openverse"]), q: zText(200), kind: z.enum(["image", "video"]), portrait: zBool, id: zText(100) }), async (v, { channel }) => {
   await getItem(channel.id, v.itemId);
   const a = await addStock(channel.id, v.itemId, v);
-  if (v.scene != null) await attachToScene(channel.id, v.itemId, v.scene, "assetId", a.id, user.name);
+  if (v.scene != null) await attachToScene(channel.id, v.itemId, v.scene, "assetId", a.id);
   return `Added, with its licence (${a.license})`;
 });
 export const deleteAssetAction = channelAction("editor", z.object({ id: zId }), async (v, { user, channel }) => { await deleteAsset(channel.id, v.id, user.name); return "Deleted"; });
@@ -308,14 +308,15 @@ export const saveCredentialAction = action("owner", z.object({ name: z.enum(Obje
 export const testIntegrationAction = action("owner", z.object({ id: z.string() }), async ({ id }) => { const e = await testIntegration(id); if (e) throw new UserError(e); return "It works"; });
 export const disconnectYouTube = channelAction("owner", z.object({}), async (_v, { user, channel }) => { await disconnect(channel.id); await record({ channelId: channel.id, userId: user.id, actor: user.name, action: "connected", summary: "Disconnected YouTube" }); return "Disconnected. The stored access was deleted."; });
 export const saveAppSettings = action("owner", z.object({}).loose(), async (raw, user) => {
-  const { ypp: _y, weights: _w, fxToUsd: _f, fxUpdatedAt: _u, ...editable } = settingsSchema.shape;
-  void [_y, _w, _f, _u];
+  const { ypp: _y, weights: _w, budget: _b, prices: _p, fxToUsd: _f, fxUpdatedAt: _u, ...editable } = settingsSchema.shape;
+  void [_y, _w, _b, _p, _f, _u];
   const patch: Record<string, unknown> = {};
   for (const k of Object.keys(editable)) patch[k] = k === "webResearch" || k === "allowSimulated" ? raw[k] === "on" : raw[k];
   const cur = await getSettings();
+  const group = (name: "budget" | "prices") => Object.fromEntries(Object.keys(cur[name]).map((k) => [k, raw[`${name}.${k}`] ?? cur[name][k as never]]));
   const ypp = Object.fromEntries(Object.keys(cur.ypp).map((k) => [k, raw[`ypp.${k}`] ?? cur.ypp[k as keyof typeof cur.ypp]]));
   const fx = Object.fromEntries(CURRENCIES.filter((c) => c !== "USD" && String(raw[`fx.${c}`] ?? "").trim()).map((c) => [c, raw[`fx.${c}`]]));
-  const next = settingsSchema.safeParse({ ...cur, ...patch, ypp, fxToUsd: { ...fx, USD: 1 } });
+  const next = settingsSchema.safeParse({ ...cur, ...patch, ypp, budget: group("budget"), prices: group("prices"), fxToUsd: { ...fx, USD: 1 } });
   if (!next.success) throw new UserError(`${next.error.issues[0].path.join(" ")}: ${next.error.issues[0].message}`);
   if (next.data.sponsorCpmLow > next.data.sponsorCpmHigh) throw new UserError("The low sponsor rate must be below the high one.");
   await saveSettings(next.data);
