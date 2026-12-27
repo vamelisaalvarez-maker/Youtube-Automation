@@ -1,0 +1,20 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Archivo;font-weight:800;src:url(/fonts/Archivo_800ExtraBold.ttf)}@font-face{font-family:Archivo;font-weight:600;src:url(/fonts/Archivo_600SemiBold.ttf)}body{margin:0;background:#000}</style>
+<canvas id=gl width=1080 height=1920></canvas><canvas id=out width=1080 height=1920></canvas>
+<script type=importmap>{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/","kit":"/engine/kit.js"}}</script>
+<script type=module>
+import * as K from 'kit'; const {T,W,H,FPS}=K;
+const id=new URLSearchParams(location.search).get('id'), clean=new URLSearchParams(location.search).get('clean');
+await Promise.all([document.fonts.load('800 40px Archivo'),document.fonts.load('600 40px Archivo')]);
+const D=await (await fetch(`/voiceovers/${id}.json`)).json(); D.line=n=>D.lines[n]; D.word=(n,w)=>D.lines[n].words.find(x=>x[0].toLowerCase().startsWith(w.toLowerCase()))?.[1]??D.lines[n].start;
+const r=new T.WebGLRenderer({canvas:gl,antialias:true,preserveDrawingBuffer:true,logarithmicDepthBuffer:true}); r.setSize(W,H,false); r.shadowMap.enabled=true; r.shadowMap.type=T.PCFSoftShadowMap; r.toneMapping=T.ACESFilmicToneMapping;
+const S=await (await import(`/engine/scenes/${id}.js`)).default(K,D), fin=new K.Finish(out); const dur=D.duration;
+S.shots.forEach((s,i)=>{s.end=S.shots[i+1]?.at??dur;});
+window.sfx=S.sfx||[]; window.music=S.music||{}; window.cuts=S.shots.map(s=>s.at); window.dur=dur;
+window.draw=i=>{const t=i/FPS; let k=S.shots.findIndex(s=>t<s.end-1e-6); if(k<0)k=S.shots.length-1; const s=S.shots[k], lt=t-s.at, u=K.clamp(lt/(s.end-s.at));
+ const st={status:'TO SCALE',mpu:null,focus:null,punch:0,bloom:.45,flash:0,fade:0,exp:1.05,...s.look}; s.update(lt,u,t,st);
+ r.toneMappingExposure=st.exp; s.cam.updateMatrixWorld(); r.render(s.s,s.cam);
+ if(k&&lt<.2&&!s.soft) st.punch=Math.max(st.punch,(1-lt/.2)**2*.9); if(k<S.shots.length-1&&s.end-t<.1&&!S.shots[k+1].soft) st.punch=Math.max(st.punch,(1-(s.end-t)/.1)**2*.5);
+ fin.image(gl,st,i); const hud=new K.Hud(fin.x,s.cam); if(!clean){ if(s.hud) s.hud(hud,lt,u,t,st); if(st.mpu){ const d=st.focus?s.cam.position.distanceTo(st.focus):s.cam.position.length(); fin.scalebar(st.mpu*2*d*Math.tan(s.cam.fov*Math.PI/360)/H);} fin.brand(st.status); fin.captions(D.chunks,t);} };
+window.shoot=async(i,q=.94)=>{draw(i); const b=await new Promise(z=>out.toBlob(z,'image/jpeg',q)); await fetch('/frame/'+i,{method:'POST',body:b}); };
+window.ready=1;
+</script>

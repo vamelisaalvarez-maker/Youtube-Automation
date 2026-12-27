@@ -1,0 +1,102 @@
+# title|topic|hook|viewer benefit|visual concept|format|target viewer|seconds|difficulty 1-5|monetization|scores: relevance demand originality hook retention shareability subscribe monetization feasibility
+All the Ants on Earth, in One Ball|biology scale|There are more ants than you can picture. So I put them in one ball.|Grasp total insect mass|Swarm collapses to a sphere beside the human ball|One Pile|Curious general 13-54|28|3|low|987888658
+Every Car on Earth, Parked in One Square|human stuff|If every car on Earth parked in one place, which country would vanish?|Sense of land used by cars|Car park spreads over a satellite map|One Pile|General 16-54|30|4|medium, car brands|997987776
+Every Book Ever Printed, Stacked|human stuff|How high is every book ever printed?|Feel for total human writing|Book tower passes satellites|One Pile|Readers 16-54|28|3|medium, book affiliate|887877777
+All the Plastic Ever Made, in One Block|environment|This block is all the plastic we have ever made.|Understand plastic volume|Block beside Manhattan|One Pile|General 16-54|30|3|low|988888658
+All the Money in the World, in Gold Coins|money scale|Turn all the money in the world into gold coins and there is a problem.|See money versus gold supply|Coin pile next to the gold cube|One Pile|General 18-54|30|3|high, broad ads|997988897
+All the Ice on Earth, in One Cube|earth|What if you gathered every glacier into one ice cube?|See ice versus ocean volume|Ice cube on Europe|One Pile|Earth fans 13-54|27|2|low|987887659
+All the Air on Earth, in One Ball|earth|This little ball is all the air there is.|See how thin the atmosphere is|Air ball beside water ball|One Pile|General 13-54|26|2|low|998998759
+Every Tree on Earth, Planted in One Forest|environment|Put every tree on Earth side by side. How big is the forest?|Sense of forest area|Forest creeping over a continent|One Pile|Nature fans 13-54|29|3|low|887877757
+All the Salt in the Ocean, on Land|earth|Take the salt out of the sea and spread it on land. How deep is it?|Grasp dissolved salt|Salt layer rising on a city street|One Pile|General 13-54|28|3|low|989988758
+All the Concrete We Pour in One Year|engineering|This is one year of concrete.|Scale of construction|Block growing over a skyline|One Pile|Engineering fans 16-54|26|3|medium, tool brands|887877777
+Every Phone Ever Sold, in a Line|technology|Lay every phone ever sold end to end. How many times to the Moon?|Sense of device volume|Line of phones leaving Earth|One Pile|Tech viewers 16-44|28|3|high, tech brands|987888788
+All the Chickens Alive Right Now|food|There are far more chickens than people. Here is what that looks like.|Food system scale|Flock around a human crowd|One Pile|General 13-54|26|4|low|888888656
+All the Diamonds in the World, in One Room|money scale|Would every cut diamond on Earth fit in your bedroom?|Rarity versus price|Room fills with diamonds|One Pile|General 18-54|27|3|medium, broad ads|897988787
+Every Grain of Sand vs Every Star|space|Are there really more stars than grains of sand?|Test a famous claim|Beach morphs into a galaxy|One Pile|Space fans 13-44|32|4|low|997988876
+All the Bacteria in You, on a Scale|human body|How much of you is not you?|Know your own microbiome|Jar of microbes on a kitchen scale|One Pile|General 16-54|27|3|low, health sensitive|987888757
+How Big Is the Solar System If Earth Is a Marble?|space|If Earth were a marble, where would Pluto be?|Real spacing of planets|Marble on a street, camera flies across a city|True Scale|Space fans 13-44|32|4|medium, poster|999988877
+The Moon Is Much Farther Than You Draw It|space|Every picture of the Moon you have seen is wrong.|True Earth-Moon distance|Textbook image stretches to true distance|True Scale|Students 13-24|25|2|low|999988869
+How Big Is a Black Hole the Mass of Earth?|space|Crush Earth into a black hole. It would fit in your hand.|Understand compactness|Earth shrinks to a marble|True Scale|Space fans 13-44|27|3|low|998998868
+The Largest Star We Know, Next to the Sun|space|The Sun is about to look very small.|Range of star sizes|Pull back from Sun past giants|True Scale|Space fans 13-44|30|3|low|997888868
+How Small Is an Atom, Really?|physics|Blow an apple up to the size of Earth. Now its atoms are the size of what?|Feel atomic scale|Apple inflates to a planet|True Scale|Students 13-34|28|3|low|998988768
+An Atom Is Nearly All Empty|physics|If a nucleus were a marble, where would the atom end?|Understand empty space in atoms|Marble in a stadium|True Scale|Students 13-34|28|3|low|987888768
+A Virus Next to a Grain of Salt|biology scale|Can you see a virus next to a grain of salt?|Compare tiny things|Continuous zoom from salt crystal|True Scale|General 13-44|29|4|low|988998767
+How Thin Is Earth's Crust?|earth|If Earth were an apple, the crust would be thinner than the peel.|Crust thickness|Apple becomes Earth|True Scale|General 13-54|26|2|low|988888759
+How Thin Is the Air We Breathe?|earth|Most of the air you can breathe ends lower than your drive to work.|Atmosphere thickness|Road turned upward into sky|True Scale|General 16-54|25|2|low|998998759
+Mount Everest on a Desk Globe|earth|Can you feel Mount Everest on a globe?|Earth's true smoothness|Finger over a globe, macro zoom|True Scale|General 13-54|25|3|low|998988758
+Is Earth Smoother Than a Billiard Ball?|earth|People say Earth is smoother than a pool ball. I checked.|Test a famous claim|Ball and Earth at same size with measured bumps|True Scale|Curious 16-54|30|3|low|988998768
+Jupiter's Storm vs Earth|space|This storm could swallow our whole planet. Could it still?|How the storm is changing|Earth lowered onto the Red Spot|True Scale|Space fans 13-44|26|2|low|987888869
+How Big Would Other Planets Look From Here?|space|Put Saturn where the Moon is. Look up.|See planet sizes in the sky|Same skyline, planets swap|True Scale|General 13-44|28|3|low|996999868
+The Sun Seen From Every Planet|space|This is noon on Neptune.|Light across the solar system|Same field, Sun shrinks|True Scale|Space fans 13-44|28|3|low|987888868
+How Far Has Any Human Ever Been?|space|Every human trip fits on this line. The rest is blank.|Sense of explored space|Line to scale, tiny human part|True Scale|Space fans 13-54|27|2|low|987888769
+Voyager 1 on a Map of the Galaxy|space|Our farthest machine has been flying for decades. Watch how far it got.|Interstellar distance|Galaxy zoom until it is a pixel|True Scale|Space fans 13-54|30|3|low|988988868
+Drop a Coin Down the Deepest Hole|earth depth|How long would a coin fall down the Kola hole?|Free fall and drag|Follow coin down the shaft|How Far Down|General 13-44|30|3|low|988998868
+What If You Jumped Into a Hole Through Earth?|physics|Jump in here and you come out in the ocean on the other side. When?|Gravity inside Earth|Fall through a cutaway Earth|How Far Down|General 13-44|32|4|low|997999867
+The Deepest a Person Has Ever Gone Without a Tank|ocean|One breath. How deep?|Human free dive depth|Diver silhouette beside buildings|How Far Down|General 16-44|27|3|low|987888767
+The Deepest Mine on Earth|engineering|People go to work here every day. It is deeper than you think.|Mine depth and heat|Elevator ride past landmarks|How Far Down|Engineering fans 16-54|30|3|medium, tool brands|988888778
+How Deep Do Tree Roots Go?|nature|The other half of the tree is not where you think.|Root spread|Cutaway under a tree|How Far Down|Nature fans 13-54|26|3|low|887877758
+How Deep Is Your Local Swimming Pool vs the Deepest Pool?|engineering|This pool is deeper than a building is tall.|Deepest pool|Cutaway pool with floors|How Far Down|General 13-44|26|3|low|887888767
+Where the Titanic Really Is|ocean|From the surface to the Titanic, in true scale.|Wreck depth|Ship, water column, wreck|How Far Down|General 13-54|29|3|low|996888767
+How Deep Can a Whale Dive?|ocean|This animal passes the depth where submarines stop.|Whale diving|Whale passes depth marks|How Far Down|Nature fans 13-54|28|4|low|987988767
+How Far Down Until It Gets Hot?|earth depth|Dig straight down in your yard. When does it burn you?|Heat of the crust|Thermometer in a shaft|How Far Down|General 13-54|27|3|low|988988758
+The Tunnel Under the Sea|engineering|There is a train under this sea right now.|Undersea tunnel depth|Cutaway of seabed and train|How Far Down|Engineering fans 16-54|28|4|medium|887877777
+Ice Cores: Falling Through Time|earth depth|Every meter down is a step back in time.|What ice records|Drill down past dated layers|How Far Down|Earth fans 16-54|31|3|low|887877757
+A Billion Seconds Ago|big numbers|A million seconds is days. A billion is not what you think.|Million versus billion|Clock hands and calendar blocks|Big Numbers|General 13-54|25|2|medium|998999869
+Counting to a Billion Out Loud|big numbers|How long would it take you to count to a billion?|Feel a billion|Numbers scroll past day and night|Big Numbers|Students 13-34|26|2|low|987888769
+Fold Paper 42 Times|big numbers|Fold a sheet of paper 42 times. Where does it end?|Exponential growth|Paper tower climbs to the Moon|Big Numbers|Students 13-44|26|2|low|996999869
+A Grain of Rice on Every Square|big numbers|One grain. Then two. Then the board breaks the world.|Doubling|Chessboard rice pile grows|Big Numbers|Students 13-44|30|3|low|986998768
+Shuffling a Deck of Cards|big numbers|This exact order of cards has never existed before.|Combinations|Cards spread to stars|Big Numbers|General 13-54|30|3|medium, card games|987998778
+How Many People Have Ever Lived?|big numbers|For every person alive, how many came before?|Total humans|Crowd behind one figure|Big Numbers|General 16-54|28|3|low|988998868
+Your Heartbeats, Stacked|human body|You get about this many heartbeats. Here they are.|Lifetime beats|Dots fill a wall|Big Numbers|General 16-54|27|2|low, health adjacent|987988768
+What $1 Trillion Weighs|money scale|You can stack a trillion dollars. Could you move it?|Money weight|Trucks line up to the horizon|Big Numbers|General 18-54|27|3|high, broad ads|997888897
+One Second of World Spending|money scale|Every second, this much money changes hands.|World economy scale|Cash block drops each second in real time|Big Numbers|General 18-54|25|3|high, broad ads|988988897
+How Much Is Lightning Worth?|energy|One lightning bolt. How many homes could it power?|Energy units|Bolt splits into lit windows|Big Numbers|General 13-54|27|3|medium, energy brands|988988778
+All the Data on One Gram of DNA|technology|Your DNA could hold more than your phone. How much more?|Data density|Phone pile beside one drop|Big Numbers|Tech viewers 16-44|28|3|medium, tech brands|988888778
+One Day of Photos, Printed|technology|Print every photo taken today. Where do you put them?|Photo volume|Photos bury a stadium|Big Numbers|Tech viewers 16-44|27|4|medium, tech brands|988888777
+Sound Speed vs Light Speed, Side by Side|physics|Ready, go.|Compare speeds|Split race across a map in real time|In Real Time|Students 13-34|25|2|low|987998769
+How Fast Is Earth Moving Right Now?|space|You have moved this far since the video started.|Earth's speed|Live distance counter along orbit|In Real Time|General 13-54|24|2|low|998999869
+Space Station Speed, at Street Level|space|This is how fast the Space Station would pass your house.|Orbital speed|Fly down a street, then slow-motion|In Real Time|General 13-54|24|3|low|988999768
+A Bullet vs the Space Station|physics|One of these is far faster.|Compare speeds|Side by side race|In Real Time|General 16-44|24|3|low, weapon topic|886988667
+How Slow Is a Snail, Really?|nature|How far could a snail get in your lifetime?|Slow speeds add up|Snail trail on a map|In Real Time|General 13-54|26|3|low|988998768
+How Fast Do Your Nails Grow?|earth|Continents move about as fast as your fingernails.|Plate motion|Nail and coast grow together|In Real Time|General 13-54|26|3|low|988998758
+How Fast Does Lightning Hit?|physics|Blink and you miss it. So I slowed it down.|Lightning stages|Slowed bolt with timer|In Real Time|General 13-54|27|4|low|987988757
+Falling From the Edge of Space|physics|He jumped from here. How long did he fall?|High altitude jump|True scale fall with timer|In Real Time|General 13-44|30|4|medium, sports brands|987998777
+One Orbit of Mercury vs One of Neptune|space|Same start. One of them will not finish in your lifetime.|Orbital periods|Orbits run with year counter|In Real Time|Space fans 13-44|27|2|low|987888869
+How Long Would It Take to Drive to the Moon?|space|Highway speed, no stops. When do you arrive?|Moon distance|Car drives an empty road into space|In Real Time|General 13-54|27|3|medium, car brands|998998878
+Walking Around the World|earth|Start walking. When are you back?|Earth's size in days|Figure walks a globe with a day counter|In Real Time|General 13-54|26|2|medium, shoe brands|987888779
+A Teaspoon of a White Dwarf|space|This spoon would break your kitchen.|Dense matter|Spoon crushes a counter|Extreme Objects|Space fans 13-44|25|2|low|987988869
+What Would Jupiter's Gravity Do to You?|space|Stand on Jupiter. First problem: there is no ground.|Gas giant structure|Fall through cloud layers|Extreme Objects|Space fans 13-44|30|4|low|988998867
+The Coldest Place We Know|physics|The coldest place in the universe may be in a lab.|Lowest temperatures|Thermometer dives past space|Extreme Objects|Science fans 16-54|27|3|low|988888767
+The Hottest Thing Ever Made on Earth|physics|Hotter than the Sun, and it was made by people.|Lab temperatures|Thermometer climbs past the Sun|Extreme Objects|Science fans 16-54|27|3|low|988988768
+The Loudest Sound in History|earth|People heard it thousands of kilometers away.|Volcano sound|Sound ring crosses a globe in time|Extreme Objects|General 13-54|29|3|low|987998768
+The Darkest Material Ever Made|materials|This is a ball. You just cannot tell.|How light is absorbed|Black ball in a lit room|Extreme Objects|General 13-44|25|2|low|987998768
+The Heaviest Thing Ever Moved|engineering|People moved this. In one piece.|Heavy transport|Structure beside ships and planes|Extreme Objects|Engineering fans 16-54|28|4|medium, tool brands|988888777
+The Biggest Machine You Can Walk Up To|engineering|That tiny dot is a person.|Machine size|Camera climbs from boot to top|Extreme Objects|Engineering fans 16-54|28|4|medium, tool brands|987988777
+The Largest Living Thing Is Under a Forest|biology scale|The biggest living thing on Earth is hidden.|Fungus size|Forest floor turns see-through|Extreme Objects|Nature fans 13-54|28|3|low|988988768
+The Tallest Wave Ever Recorded|ocean|This wave was taller than this building.|Wave record in context|Wave beside landmarks|Extreme Objects|General 13-54|29|5|low|987998765
+The Biggest Volcano Is Not on Earth|space|You could not see its top from its base.|Olympus Mons|Volcano over a country map|Extreme Objects|Space fans 13-44|27|3|low|987888868
+The Tallest Building vs the Tallest Mountain Under the Sea|earth|The tallest mountain is mostly under water.|Base-to-peak height|Water drains around an island|Extreme Objects|General 13-54|28|3|low|987888768
+Could Every Human Fit in One City?|human stuff|Everyone alive, standing in one place. Which city?|Crowd density|People fill a city map|Does It Actually Fit?|General 13-54|28|3|low|997998868
+Does the Moon Fit Inside the Pacific?|space|The Pacific Ocean is wider than the Moon. I checked.|Ocean size|Moon lowered onto the Pacific|Does It Actually Fit?|General 13-54|24|2|low|998999869
+How Many Earths Fit in the Sun?|space|You have heard one million. Pour them in and count.|Volume versus packing|Earths poured like marbles|Does It Actually Fit?|Space fans 13-44|29|3|low|996988868
+Can You See the Great Wall From Space?|space|How thin is a wall from up there?|Test a famous claim|Zoom out with the wall at true width|Does It Actually Fit?|General 13-54|28|3|low|997988868
+How Big Is Africa, Really?|earth|Your map is lying about Africa.|Map projection|Countries slide into Africa|Does It Actually Fit?|General 13-54|27|2|low|996999869
+Greenland Is Not That Big|earth|Drag Greenland to the equator and watch.|Map projection|Greenland shrinks as it moves|Does It Actually Fit?|General 13-54|23|2|low|996999869
+Would Every Ocean Creature Raise the Sea?|ocean|Take out every fish. How far does the sea drop?|Volume intuition|Fish rise out, water line moves|Does It Actually Fit?|General 13-54|27|3|low|999988758
+Can the World's Population Fit in Your State?|human stuff|Give everyone a small house. How much land?|Density|Houses tile over a map|Does It Actually Fit?|General 16-54|28|3|low|986888768
+How Big Would a Gold Asteroid Be?|money scale|One asteroid, worth a silly amount. How big is it?|Asteroid size|Asteroid parked beside a city|Does It Actually Fit?|General 16-54|28|3|high, broad ads|987888888
+Does Saturn Really Float?|space|People say Saturn would float in a bathtub. Big problem.|Density versus reality|Saturn lowered in a giant tub|Does It Actually Fit?|Space fans 13-44|28|3|low|996998868
+How Thick Is a Cloud?|weather|That small cloud weighs more than you think.|Cloud mass|Cloud on a scale with elephants|What It Weighs|General 13-54|26|3|low|987998768
+How Much Does the Internet Weigh?|technology|Does the internet weigh anything?|Electron mass|Scale with nothing visible|What It Weighs|Tech viewers 16-44|27|2|medium, tech brands|987988779
+What a Hurricane Weighs|weather|All the water in one hurricane. In elephants.|Storm water mass|Water ball beside a city|What It Weighs|General 13-54|28|3|low|987888758
+The Weight of the Shadow on You|physics|Sunlight is pushing on you right now.|Radiation pressure|Light as gentle rain on Earth|What It Weighs|Science fans 16-54|27|3|low|989988768
+How Much Air Is in Your Room?|physics|The air in your room weighs more than you guess.|Air mass|Air becomes a solid block|What It Weighs|General 13-54|24|2|low|988998769
+How Much Does a City Weigh?|engineering|Cities are so heavy that some are sinking.|Building mass|City on a scale|What It Weighs|Engineering fans 16-54|29|3|low|988888767
+Lift a Mountain With Balloons|physics|How many balloons to lift a house? The film was off.|Buoyancy|Balloons multiply over a house|What It Weighs|General 13-44|28|4|low|987998767
+Your Body Without the Empty Space|physics|Squeeze the empty space out of you. What is left?|Matter density|Figure shrinks to a speck|What It Weighs|General 13-44|26|2|low|987998869
+If Earth's History Were One Day|time|Humans show up seconds before midnight.|Deep time|Clock over a changing Earth|Time to Scale|General 13-54|32|4|low|986998868
+Dinosaurs Were Closer to Us Than to Each Other|time|These two dinosaurs never met. Not even close.|Deep time|Timeline to true scale|Time to Scale|General 13-54|25|3|low|997999868
+Cleopatra vs the Pyramids|time|She lived closer to the phone than to the pyramids.|History spacing|Timeline ruler in a desert|Time to Scale|History fans 13-54|24|2|low|996999869
+Your Whole Life on One Wall|time|Every square is one week.|Life in weeks|Grid of squares fills|Time to Scale|General 16-54|27|2|medium, print product|996999879
+How Old Is the Water You Drink?|earth|The water in your glass is older than the Sun. Maybe.|Water origin|Drop travels back through time|Time to Scale|General 13-54|29|3|low|988998868
+How Long Will Voyager Keep Going?|space|Long after us, this will still be flying.|Deep future|Probe drifts as counter runs|Time to Scale|Space fans 13-54|29|3|low|988988868

@@ -1,0 +1,59 @@
+{
+ "S01": {
+  "miss by about 3,700 km": 3724.4000000000233,
+  "farthest: gap grows by over 20,000 km": 21100,
+  "all seven fit at the farthest": 17375.599999999977
+ },
+ "S02": {
+  "cube about 22.5 m wide (219891 t)": 22.494004485911557,
+  "iron of about 30 Eiffel Towers (219891 t / 7,300 t)": 30.122054794520547,
+  "your share is about 1 cm wide (219891 t)": 1.115480955343672,
+  "cube about 22.5 m wide (224200 t)": 22.639986422274426,
+  "iron of about 30 Eiffel Towers (224200 t / 7,300 t)": 30.71232876712329,
+  "your share is about 1 cm wide (224200 t)": 1.1227202208083413,
+  "shorter than a tennis court (23.77 m)": 1.130013577725574
+ },
+ "S03": {
+  "$1 million is waist height": 1.0922,
+  "$1 billion beats the Burj Khalifa (828 m)": 1092.2,
+  "$1 trillion is almost 1,100 km": 1092.2
+ },
+ "S04": {
+  "size of a plum": 6.2427686435508205,
+  "past 200 m in one minute": 202.37259464891707,
+  "passes Titanic depth (3,800 m) at about 19 min": 18.777246032707,
+  "Everest would be 2 km under": 2086,
+  "about 54 minutes": 54.033996149381856
+ },
+ "S05": {
+  "laps Earth 7.5 times a second": 7.480784978165938,
+  "Moon flash, surface to surface": 1.2551736708466494,
+  "Sun is 8 minutes away": 8.316864773607259,
+  "Mars at its closest is 3 minutes": 3.035433266303184,
+  "you would watch this about seven times": 6.984999198553765
+ },
+ "S06": {
+  "all water: ball 1,385 km wide": 1383.3164325260127,
+  "liquid fresh water: ball 273 km wide": 272.8298328825704,
+  "lakes and rivers: ball 56 km wide": 56.2346373815644
+ },
+ "S07": {
+  "about 270,000 km edge to edge": 273550,
+  "paper sheet nearly 3 km across": 2.7355
+ },
+ "S08": {
+  "gravity over 100 billion times Earth's": 189395310907.23752,
+  "coin from 1 m lands at nearly 2,000 km/s": 1927.6763213776321
+ },
+ "S09": {
+  "0.2% of the way to the centre": 0.1924658609323497,
+  "deeper than the ocean (10,935 m)": 1327,
+  "deeper than Everest is tall": 3413
+ },
+ "S10": {
+  "ball about 1 km wide (8.2e+09)": 995.2302387865429,
+  "Grand Canyon holds it about 8,000 times (8.2e+09)": 8079.169944925256,
+  "ball about 1 km wide (8.3e+09)": 999.2595549495662,
+  "Grand Canyon holds it about 8,000 times (8.3e+09)": 7981.830547998446
+ }
+}
