@@ -1,0 +1,131 @@
+{
+ "S01": {
+  "title": "Do All the Planets Really Fit Between Earth and the Moon?",
+  "lines": [
+   "Every planet fits between Earth and the Moon. You've probably heard that one.",
+   "So I lined them up, at true scale.",
+   "Mercury. Venus. Mars. Jupiter. Saturn. Uranus. Neptune.",
+   "And Neptune... hits the Moon.",
+   "On an average day, they miss by about {3,700|three thousand seven hundred} kilometers.",
+   "But the Moon moves. At its farthest, the gap grows by more than {20,000|twenty thousand} kilometers.",
+   "And now, all seven slide right in.",
+   "So the famous fact is true. Just not every day."
+  ]
+ },
+ "S02": {
+  "title": "All the Gold Ever Mined Fits in One Cube",
+  "lines": [
+   "This is all the gold humans have ever mined.",
+   "Every ring. Every coin. Every bar, in every vault.",
+   "Melt it down, and you get one cube, about {22.5|twenty two and a half} meters wide.",
+   "It's shorter than a tennis court.",
+   "But it's heavy. It weighs as much as the iron in {30|thirty} Eiffel Towers.",
+   "Now split it between everyone alive.",
+   "Your share is a cube about one centimeter wide.",
+   "Smaller than one of these dice. That's all the gold there is, for you."
+  ]
+ },
+ "S03": {
+  "title": "How Tall Is a Trillion Dollars?",
+  "lines": [
+   "A million dollars, in hundreds, stacks up to your waist.",
+   "So how tall is a billion?",
+   "Taller than the tallest building on Earth.",
+   "Okay. Now a trillion. Keep climbing.",
+   "Past the planes. Past the edge of space.",
+   "Past the Space Station, and still not halfway.",
+   "A trillion dollars is a stack almost {1,100|eleven hundred} kilometers high.",
+   "A million is your waist. A trillion is orbit."
+  ]
+ },
+ "S04": {
+  "title": "Drop a Steel Ball Into the Deepest Ocean. How Long Does It Fall?",
+  "lines": [
+   "Drop a steel ball into the deepest part of the ocean. How long until it lands?",
+   "It weighs one kilogram, and it's the size of a plum.",
+   "After one minute, it's {200|two hundred} meters down. The sunlight is almost gone.",
+   "At {19|nineteen} minutes, it falls past the depth of the Titanic.",
+   "You could stand Mount Everest in here, and the peak would still be two kilometers under water.",
+   "And the ball is still falling.",
+   "{54|Fifty four} minutes after you let go, it touches the bottom.",
+   "You could have watched a whole episode of something."
+  ]
+ },
+ "S05": {
+  "title": "This Is the Speed of Light, in Real Time",
+  "lines": [
+   "This is the speed of light, in real time.",
+   "It could lap the Earth seven and a half times every second.",
+   "So here's a flash, leaving for the Moon.",
+   "There. A little over one second.",
+   "The Sun is eight minutes away. That flash won't get there before this video ends.",
+   "Mars, at its very closest, takes three minutes.",
+   "You'd have to watch this about seven times.",
+   "And the nearest star? Four years. Light isn't slow. Space is just that big."
+  ]
+ },
+ "S06": {
+  "title": "All the Water on Earth, in One Ball",
+  "lines": [
+   "This is Earth, without its water.",
+   "And this ball is all of it. Every ocean. Every ice cap. Every cloud.",
+   "It looks wrong, because the oceans are wide. But they're incredibly thin.",
+   "Now take away the salt water, and the ice.",
+   "This is all the liquid fresh water. And nearly all of that is underground.",
+   "So what's in every lake, and every river?",
+   "That dot. {56|Fifty six} kilometers wide.",
+   "And most of the water we use every day comes from that dot."
+  ]
+ },
+ "S07": {
+  "title": "Saturn's Rings Are Thinner Than Paper (For Their Size)",
+  "lines": [
+   "For their size, Saturn's rings are thinner than paper. And I can prove it.",
+   "Edge to edge, they're about {270,000|two hundred and seventy thousand} kilometers wide.",
+   "But in most places, they're only about ten meters thick.",
+   "So shrink them, until they're as thin as a sheet of paper.",
+   "That sheet would be almost three kilometers wide.",
+   "Big enough to cover a city center.",
+   "And every {15|fifteen} years or so, the rings turn exactly edge on to Earth.",
+   "And they almost disappear."
+  ]
+ },
+ "S08": {
+  "title": "This Ball Weighs More Than the Sun",
+  "lines": [
+   "This ball is the size of a city. And it weighs more than the Sun.",
+   "It's a neutron star. The crushed core of a star that exploded.",
+   "One sugar cube of it would weigh a billion tons.",
+   "On its surface, gravity is more than a {100 billion|hundred billion} times stronger than here.",
+   "Drop a coin from waist height, and it lands at nearly {2,000|two thousand} kilometers every second.",
+   "The nearest one we know is about {400|four hundred} light years away.",
+   "Which feels about right."
+  ]
+ },
+ "S09": {
+  "title": "The Deepest Hole Ever Dug Is This Narrow",
+  "lines": [
+   "The deepest hole humans have ever drilled is narrower than a dinner plate.",
+   "But it goes down more than twelve kilometers.",
+   "Past the depth of the Titanic. Deeper than Everest is tall. Deeper than the bottom of the ocean.",
+   "It took Soviet scientists almost {20|twenty} years.",
+   "Then the rock hit {180|one hundred and eighty} degrees, far hotter than they expected, and the drill couldn't go on.",
+   "So how far through the Earth did they get?",
+   "{0.2|Zero point two} percent of the way to the center.",
+   "Everything below that, nobody has ever touched."
+  ]
+ },
+ "S10": {
+  "title": "Every Human Alive, in One Ball",
+  "lines": [
+   "Take every person alive, and pack them into one ball. How big is it?",
+   "There are more than eight billion of us.",
+   "The ball is one kilometer wide.",
+   "That's it. That's everybody.",
+   "The Grand Canyon could swallow it eight thousand times.",
+   "Everyone you love. Everyone you've argued with. Everyone who ever cut you off in traffic.",
+   "From far enough away, we're hard to even find.",
+   "And somehow, that little ball left footprints on the Moon."
+  ]
+ }
+}

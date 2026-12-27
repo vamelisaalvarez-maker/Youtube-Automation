@@ -1,0 +1,6 @@
+.parts/
+.assets/
+.models/
+.venv/
+.dl/
+__pycache__/

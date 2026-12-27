@@ -1,0 +1,1 @@
+Planet, Moon, Sun, Earth and Saturn ring maps by Solar System Scope (https://www.solarsystemscope.com/textures/), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Resized and recompressed. The Earth maps came through the three.js examples.

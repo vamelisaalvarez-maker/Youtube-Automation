@@ -1,0 +1,27 @@
+{
+ "video": "S03-how-tall-is-a-trillion-dollars.mp4",
+ "passed": true,
+ "seconds": 22.1,
+ "frames": 663,
+ "size_mb": 22.3,
+ "loudness_lufs": -14.0,
+ "true_peak_dbtp": -1.5,
+ "speech_match": 0.984,
+ "checks": {
+  "1080x1920 H.264 yuv420p": true,
+  "constant 30 fps": true,
+  "20 to 45 seconds": true,
+  "length matches narration": true,
+  "AAC 48 kHz stereo": true,
+  "video and audio end together": true,
+  "every frame decodes": true,
+  "no black frames": true,
+  "no frozen picture": true,
+  "no dead air": true,
+  "loudness -14 LUFS +/-1": true,
+  "true peak under -1 dBTP": true,
+  "captions in order and inside the video": true,
+  "captions match the script": true,
+  "speech understood over music (90%+)": true
+ }
+}

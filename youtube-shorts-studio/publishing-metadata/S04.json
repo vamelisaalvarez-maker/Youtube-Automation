@@ -1,0 +1,41 @@
+{
+ "id": "S04",
+ "title": "Drop a Steel Ball Into the Deepest Ocean. How Long Does It Fall?",
+ "alternate_titles": [
+  "How Long Would This Ball Fall in the Ocean?",
+  "54 Minutes to the Bottom of the Ocean"
+ ],
+ "description": "A 1 kg steel ball reaches a steady sinking speed of about 3.4 m/s, so the 10,935 m drop to the Challenger Deep takes about 54 minutes. Assumes a smooth sphere, drag coefficient 0.47 and still seawater.\n\nSources:\n- NOAA, ocean depth (3,682 m average, 10,935 m Challenger Deep): https://oceanservice.noaa.gov/facts/oceandepth.html\n\n3D scenes, music and sound are made for this channel. The narrator is a synthetic voice.\n\n#ocean #physics #shorts",
+ "hashtags": [
+  "#ocean",
+  "#physics",
+  "#shorts"
+ ],
+ "search_keywords": [
+  "deepest part of the ocean",
+  "mariana trench depth",
+  "how long to sink",
+  "ocean depth comparison"
+ ],
+ "pinned_comment": "If you made the ball twice as heavy, would it land in half the time? Answer first, then I'll explain below.",
+ "cover_image": "cover.jpg",
+ "caption_file": "S04.srt",
+ "playlist": "The Drop",
+ "recommended_publish": {
+  "date": "2027-01-08",
+  "time": "17:30 ET",
+  "day": 5
+ },
+ "category": "Education (27)",
+ "language": "en",
+ "made_for_kids": false,
+ "made_for_kids_reason": "Made for a general audience of teens and adults. Not directed at children.",
+ "ai_use": {
+  "studio_setting": "No",
+  "reason": "Animated 3D scenes that nobody would take for real footage. The voice is synthetic but does not imitate a real person. YouTube asks for the label only for realistic AI content.",
+  "voluntary_note": "The description says the narrator is synthetic."
+ },
+ "privacy": "private",
+ "monetization_note": "Low to medium. Ocean and documentary audience, book and streaming affiliates.",
+ "approval": "PENDING"
+}

@@ -1,0 +1,4 @@
+scenario,shorts_per_month,median_views_per_short,views_per_month,qualified_views_per_month,qualified_views_90_days,meets_shorts_ad_threshold,monetized_views,rpm_after_youtube_share_usd,ad_revenue_usd,affiliate_usd,digital_products_usd,sponsorship_usd,gross_usd,expenses_usd,net_usd
+conservative,20,1500,30000,18000,54000,no,0,0.04,0,0,1,0,1,15,-14
+moderate,25,20000,500000,325000,975000,no,0,0.07,0,8,36,200,244,40,204
+optimistic,30,400000,12000000,8400000,25200000,yes,8400000,0.1,840,288,1080,3000,5208,150,5058
