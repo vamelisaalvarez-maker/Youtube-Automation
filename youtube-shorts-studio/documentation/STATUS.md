@@ -8,7 +8,16 @@ Ten Shorts, rendered and checked. All are 1080 x 1920, 30 frames a second, H.264
 
 | Short | Length | Folder in `final-videos/` |
 |---|---|---|
-TABLE
+| S01: Do All the Planets Really Fit Between Earth and the Moon? | 28 s | `S01-planets-between-earth-and-moon` |
+| S02: All the Gold Ever Mined Fits in One Cube | 25 s | `S02-all-the-gold-in-one-cube` |
+| S03: How Tall Is a Trillion Dollars? | 22 s | `S03-how-tall-is-a-trillion-dollars` |
+| S04: Drop a Steel Ball Into the Deepest Ocean. How Long Does It Fall? | 29 s | `S04-steel-ball-deepest-ocean` |
+| S05: This Is the Speed of Light, in Real Time | 26 s | `S05-speed-of-light-real-time` |
+| S06: All the Water on Earth, in One Ball | 26 s | `S06-all-earths-water-in-one-ball` |
+| S07: Saturn's Rings Are Thinner Than Paper (For Their Size) | 26 s | `S07-saturns-rings-thinner-than-paper` |
+| S08: This Ball Weighs More Than the Sun | 26 s | `S08-ball-heavier-than-the-sun` |
+| S09: The Deepest Hole Ever Dug Is This Narrow | 29 s | `S09-deepest-hole-ever-drilled` |
+| S10: Every Human Alive, in One Ball | 25 s | `S10-every-human-in-one-ball` |
 
 Every folder holds the video, cover, captions, script and storyboard, upload sheet, metadata, sources and licenses, and the quality report.
 

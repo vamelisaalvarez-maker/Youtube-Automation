@@ -1,0 +1,27 @@
+{
+ "video": "S02-all-the-gold-in-one-cube.mp4",
+ "passed": true,
+ "seconds": 25.2,
+ "frames": 756,
+ "size_mb": 27.1,
+ "loudness_lufs": -14.0,
+ "true_peak_dbtp": -1.4,
+ "speech_match": 0.987,
+ "checks": {
+  "1080x1920 H.264 yuv420p": true,
+  "constant 30 fps": true,
+  "20 to 45 seconds": true,
+  "length matches narration": true,
+  "AAC 48 kHz stereo": true,
+  "video and audio end together": true,
+  "every frame decodes": true,
+  "no black frames": true,
+  "no frozen picture": true,
+  "no dead air": true,
+  "loudness -14 LUFS +/-1": true,
+  "true peak under -1 dBTP": true,
+  "captions in order and inside the video": true,
+  "captions match the script": true,
+  "speech understood over music (90%+)": true
+ }
+}
