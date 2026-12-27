@@ -1,0 +1,165 @@
+{
+ "V01": {
+  "slug": "the-35-dollar-bill",
+  "voice": "af_heart",
+  "speed": 1.06,
+  "lines": [
+   [
+    "hook",
+    "In 1999, Microsoft forgot to pay a thirty-five dollar bill. And it broke Hotmail."
+   ],
+   [
+    "bill",
+    "The bill was for one web address: passport.com."
+   ],
+   [
+    "login",
+    "Hotmail used that address to check who you were. So when it lapsed, some people got locked out of their email."
+   ],
+   [
+    "xmas",
+    "On Christmas."
+   ],
+   [
+    "chaney",
+    "A programmer in Tennessee, Michael Chaney, went looking for the reason. And he found the unpaid bill."
+   ],
+   [
+    "anyone",
+    "Then he noticed something strange. Anyone could pay it."
+   ],
+   [
+    "pay",
+    "So on Christmas morning, he took out his own card, and paid Microsoft's bill."
+   ],
+   [
+    "back",
+    "Hotmail came back."
+   ],
+   [
+    "check",
+    "Microsoft sent him a check for five hundred dollars. He put it up for auction, for charity."
+   ],
+   [
+    "lesson",
+    "Your web address is rented, too. So check two things today: the day it runs out, and whose inbox gets the warning."
+   ]
+  ],
+  "gaps": {
+   "hook": 0.25,
+   "anyone": 0.3,
+   "back": 0.6,
+   "check": 0.35
+  }
+ },
+ "V02": {
+  "slug": "the-300-million-dollar-button",
+  "voice": "af_heart",
+  "speed": 1.08,
+  "lines": [
+   [
+    "hook",
+    "One button was costing this store three hundred million dollars a year."
+   ],
+   [
+    "carts",
+    "Shoppers had full carts. They were ready to pay. Then, a form stopped them."
+   ],
+   [
+    "form",
+    "Log in. Or register."
+   ],
+   [
+    "quote",
+    "One shopper told the researchers: I'm not here to enter into a relationship. I just want to buy something."
+   ],
+   [
+    "guess",
+    "Others guessed password after password. About a hundred and sixty thousand people a day asked for a reminder."
+   ],
+   [
+    "lost",
+    "And three out of four of them never finished buying."
+   ],
+   [
+    "swap",
+    "So the designers took away the Register button, and put in a new one. Continue."
+   ],
+   [
+    "note",
+    "Plus one short note: you don't need an account."
+   ],
+   [
+    "result",
+    "Purchases went up forty-five percent. And in the first year, the store made an extra three hundred million dollars."
+   ],
+   [
+    "lesson",
+    "Now try this. Buy something from your own website, and count every step that gets in your way."
+   ]
+  ],
+  "gaps": {
+   "form": 0.45,
+   "quote": 0.3,
+   "lost": 0.35,
+   "note": 0.35,
+   "result": 0.35
+  }
+ },
+ "V03": {
+  "slug": "the-shop-nobody-could-enter",
+  "voice": "af_heart",
+  "speed": 1.05,
+  "lines": [
+   [
+    "hook",
+    "This little shop had hundreds of visitors every day. And not one customer."
+   ],
+   [
+    "sign",
+    "So the owner bought a bigger sign. More people came. Nobody bought anything."
+   ],
+   [
+    "lights",
+    "He added lights. Even more people! Still nothing."
+   ],
+   [
+    "balloon",
+    "He hired a giant dancing balloon man. Don't ask what that cost."
+   ],
+   [
+    "outside",
+    "Then one evening, he tried something new. He walked outside, and pretended to be a customer."
+   ],
+   [
+    "around",
+    "He went around the shop once. Then twice. And then he saw it."
+   ],
+   [
+    "door",
+    "There was no door."
+   ],
+   [
+    "back",
+    "He'd been using the back entrance the whole time."
+   ],
+   [
+    "site",
+    "Sounds silly? Open your website on your phone. Can a stranger find how to call, book, or buy, in five seconds?"
+   ],
+   [
+    "wall",
+    "If not, you don't have a shop. You have a very pretty wall."
+   ]
+  ],
+  "gaps": {
+   "hook": 0.2,
+   "balloon": 0.45,
+   "around": 0.35,
+   "door": 0.9,
+   "back": 0.4,
+   "site": 0.5,
+   "wall": 1.7
+  }
+ }
+}

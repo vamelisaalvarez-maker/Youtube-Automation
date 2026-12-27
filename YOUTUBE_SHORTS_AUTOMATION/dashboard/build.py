@@ -1,0 +1,21 @@
+"""Builds dashboard/index.html from the records in this folder. No server and no outside requests."""
+import csv, html, json
+from pathlib import Path
+R = Path(__file__).resolve().parents[1]; CH = R / "channels/channel_01_virtuverse"; e = html.escape
+rd = lambda p: list(csv.DictReader(open(CH / p))); J = lambda p, d: json.loads(p.read_text()) if p.exists() else d
+con, cal, snap, meta = rd("research/concepts_ranked.csv"), rd("content_calendar/calendar_30_days.csv"), rd("analytics/snapshots.csv"), J(CH / "scripts/metadata.json", {}); led = {x["video"]: x for x in J(CH / "upload_records/ledger.json", [])}
+def vid(v, m):
+    q = J(R / f"reports/qa_{v}.json", {}); u = led.get(v, {}); state = "On YouTube, " + u["privacy"] if u.get("youtube_id") else "Not uploaded"; why = "" if u.get("youtube_id") or not u.get("attempts") else f"<p class=n>Last try: {e(u['attempts'][-1]['error'])}</p>"
+    link = f"<a href='{e(u['url'])}'>Open on YouTube</a>" if u.get("url") else ""
+    return f"<article><img src='../channels/{CH.name}/thumbnails/{v}_cover.jpg' alt='Cover of {e(m['titles'][0])}' width=270 height=480><div><h3>{e(m['titles'][m['recommended']])}</h3><dl><dt>File check</dt><dd class={'ok' if q.get('passed') else 'no'}>{'Passed ' + str(len(q['checks'])) + ' checks' if q.get('passed') else 'Not passed'}</dd><dt>YouTube</dt><dd>{state} {link}</dd><dt>Your approval</dt><dd>Waiting for you</dd></dl>{why}</div></article>"
+tab = lambda h, rows: "<div class=t><table><thead><tr>" + "".join(f"<th>{x}" for x in h) + "</thead><tbody>" + "".join("<tr>" + "".join(f"<td>{e(str(c))}" for c in r) for r in rows) + "</table></div>"
+up = sum(1 for x in led.values() if x.get("youtube_id"))
+page = f"""<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Shorts desk</title><style>
+@font-face{{font-family:PJS;src:url(../shared_assets/fonts/PlusJakartaSans.ttf);font-weight:200 800}}:root{{--bg:#f6f8fc;--c:#fff;--ink:#0b1730;--mute:#51607c;--line:#dbe2ef;--a:#0b6f86;--ok:#13734c;--no:#a3372c}}@media(prefers-color-scheme:dark){{:root{{--bg:#071426;--c:#0e2039;--ink:#eaf1fc;--mute:#a3b3cf;--line:#223a5c;--a:#4fd6ec;--ok:#5fd6a0;--no:#ff9b8c}}}}
+*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 PJS,system-ui,sans-serif}}main{{max-width:1080px;margin:auto;padding:32px 20px 64px}}h1{{font-size:30px;margin:0}}h2{{font-size:20px;margin:44px 0 12px}}h3{{font-size:18px;line-height:1.3;margin:0 0 12px}}p{{max-width:68ch}}.n,dt{{color:var(--mute);font-size:14px}}.v{{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}}article{{display:flex;gap:16px;background:var(--c);border:1px solid var(--line);border-radius:12px;padding:16px}}img{{width:108px;height:192px;object-fit:cover;border-radius:8px;flex:none}}dl{{margin:0}}dd{{margin:0 0 8px;font-weight:600}}.ok{{color:var(--ok)}}.no{{color:var(--no)}}a{{color:var(--a)}}.t{{overflow:auto;max-height:440px;background:var(--c);border:1px solid var(--line);border-radius:12px}}table{{border-collapse:collapse;width:100%;font-size:14px}}th,td{{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}}th{{position:sticky;top:0;background:var(--c);white-space:nowrap}}td{{font-variant-numeric:tabular-nums}}</style>
+<main><h1>Shorts desk</h1><p class=n>VirtuVerse Digital Services and Solutions. {len(meta)} videos finished, {up} on YouTube, 0 public.</p>
+<h2>First batch</h2><div class=v>{''.join(vid(v, m) for v, m in meta.items())}</div>
+<h2>Next 30 days</h2>{tab(['Day', 'Date', 'Time to test', 'Idea', 'Format', 'State'], [[r['day'], r['date'], r['test_slot'], r['concept'], r['format'], r['state']] for r in cal])}
+<h2>Ideas, ranked</h2><p class=n>Scores are editorial judgement out of 40, not measured demand.</p>{tab(['Rank', 'Idea', 'Opening line', 'Score', 'State', 'Note'], [[r['rank'], r['concept'], r['hook'], r['total'], r['status'], r['note']] for r in con])}
+<h2>Results</h2>{tab(['Video', 'Snapshot', 'Views', 'Watched %'], [[r['video'], r['snapshot'], r['views'], r['average_percentage_viewed']] for r in snap]) if snap else '<p>No results yet. The first numbers can be added 24 hours after you publish.</p>'}</main>"""
+(R / "dashboard/index.html").write_text(page); print("built")

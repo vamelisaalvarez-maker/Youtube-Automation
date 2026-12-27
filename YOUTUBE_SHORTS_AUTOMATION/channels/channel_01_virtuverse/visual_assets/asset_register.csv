@@ -1,0 +1,12 @@
+asset,used_in,source,licence,commercial_use,attribution_needed,date,note
+3D models and scenes,all,Written as code in rendering/kit.js and rendering/scenes,Own work,Yes,No,2026-12-27,"No downloaded models, stock footage, photos or logos"
+Music,all,Written as code in automation/audio.py,Own work,Yes,No,2026-12-27,"Synthesised note by note; no samples, loops or music generator"
+Sound effects,all,Written as code in automation/audio.py,Own work,Yes,No,2026-12-27,"Synthesised, including the crowd"
+Narration voice af_heart,all,Kokoro-82M v1.0 on Hugging Face,Apache-2.0,Yes,No for the audio,2026-12-27,Stock voice of the model; not a copy of a named person
+Plus Jakarta Sans,all,Google Fonts on GitHub,SIL Open Font License 1.1,Yes,No for video,2026-12-27,Licence text in shared_assets/fonts/OFL.txt
+three.js 0.180,all,npm,MIT,Yes,No for video,2026-12-27,Renderer
+RoomEnvironment light setup,all,three.js examples,MIT,Yes,No for video,2026-12-27,Only gives soft light; never visible as a set
+faster-whisper base.en,all,Systran / OpenAI Whisper,MIT,Yes,No,2026-12-27,Word timing and QA only
+Facts about passport.com,V01,"Reuters in The Washington Post, 30 Dec 1999; CNET and ZDNet, Jan 2000",Facts retold in own words,Yes,Named on screen and in the description,2026-12-27,"The Reuters report was read in full. For CNET and ZDNet only search excerpts could be read"
+Quotation and figures,V02,"Jared M. Spool, 14 Jan 2009",One short quotation; facts in own words,Yes,Named on screen and in the description,2026-12-27,Article read in full
+Names Microsoft and Hotmail,V01,Plain text only,Used to report what happened,Yes,No,2026-12-27,No logo or brand design is shown

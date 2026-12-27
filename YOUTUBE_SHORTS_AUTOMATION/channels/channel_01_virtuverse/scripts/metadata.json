@@ -1,0 +1,26 @@
+{
+ "V01": {
+  "titles": ["Hotmail broke because nobody paid this", "The Christmas a stranger paid Microsoft's bill", "Whose inbox gets your website's warning?"], "recommended": 0,
+  "description": "In December 1999, Microsoft missed a $35 payment for passport.com, the address Hotmail used to check logins. Some people were locked out over the Christmas weekend. Michael Chaney, a programmer in Tennessee, found the problem and paid the bill on Christmas morning.\n\nCheck two things today: the day your own web address runs out, and whose inbox gets the warning.\n\nSources: Reuters, in The Washington Post, 30 December 1999. CNET and ZDNet, January 2000, on the $500 check and the charity auction.\n\nThe scenes are an animated retelling. The screens, bill and check are illustrations, not the originals. The narrator is a computer voice.",
+  "hashtags": ["#internethistory", "#smallbusiness", "#domainname"], "tags": ["hotmail 1999", "passport.com", "internet history", "domain renewal", "domain expired", "small business website", "true tech story"],
+  "category": "Education (27)", "audience": "Adults who run or want to run a small business; people who like internet history", "made_for_kids": false,
+  "hooks": ["In 1999, Microsoft forgot to pay a $35 bill. (used)", "A stranger once paid Microsoft's bill. On Christmas.", "This $35 bill locked people out of their email."],
+  "cta": "Check the day your web address runs out, and whose inbox gets the warning.", "cover_second": 3.0
+ },
+ "V02": {
+  "titles": ["The button that cost a store $300 million", "“I'm not here to enter into a relationship”", "They changed one button. Sales jumped 45%."], "recommended": 0,
+  "description": "A big online store made shoppers log in or register before paying. Many gave up. The designers replaced Register with Continue, and added a note that no account was needed. Purchases rose 45%, and the store took an extra $300 million in the first year.\n\nTry it: buy something from your own website and count every step that gets in your way.\n\nSource: Jared M. Spool, “The $300 Million Button”, 14 January 2009. Spool did not name the store.\n\nThe scenes are an animated retelling, and the passwords shown are made up. The narrator is a computer voice.",
+  "hashtags": ["#webdesign", "#smallbusiness", "#ux"], "tags": ["300 million dollar button", "checkout design", "guest checkout", "ux design story", "online store tips", "small business website", "jared spool"],
+  "category": "Education (27)", "audience": "Adults who sell online; designers", "made_for_kids": false,
+  "hooks": ["One button was costing this store $300 million a year. (used)", "“I'm not here to enter into a relationship. I just want to buy something.”", "They deleted one button and made $300 million."],
+  "cta": "Buy something from your own website and count the steps.", "cover_second": 1.6
+ },
+ "V03": {
+  "titles": ["The shop nobody could enter", "Hundreds of visitors. Zero customers. Why?", "Your website might have this problem"], "recommended": 0,
+  "description": "A little shop has hundreds of visitors every day and not one customer. The owner buys a bigger sign, lights and a very expensive balloon man. Then he walks outside.\n\nTry it: open your website on your phone. Can a stranger find how to call, book or buy in five seconds?\n\nThis is a made-up story, written and animated for this channel. The narrator is a computer voice.",
+  "hashtags": ["#smallbusiness", "#website", "#animation"], "tags": ["small business website", "website visitors no sales", "website tips", "animated short story", "business fable", "contact page", "web design"],
+  "category": "Education (27)", "audience": "Adults who run a small business; people who like short animated stories", "made_for_kids": false,
+  "hooks": ["This little shop had hundreds of visitors every day. And not one customer. (used)", "He bought the biggest sign in town. It didn't help.", "Watch the shop. Can you see what's missing?"],
+  "cta": "Give your website the five-second test.", "cover_second": 1.5
+ }
+}

@@ -1,0 +1,41 @@
+// Renders one video frame by frame: 3D scene -> finishing (bloom, tilt-shift, vignette) -> captions.
+import * as T from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { ease, lerp, clamp, FONT, prog, pop } from './kit.js';
+const W = 1080, H = 1920, q = new URLSearchParams(location.search), vid = q.get('v');
+const f = new FontFace('PJS', 'url(/font.ttf)', { weight: '200 800' }); await f.load(); document.fonts.add(f);
+const cap = await (await fetch('/captions.json')).json();
+const r = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.toneMapping = T.ACESFilmicToneMapping;
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, W / H, .1, 200);
+scene.environment = new T.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture;
+const sun = new T.DirectionalLight('#fff', 3); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 5; sun.shadow.bias = -.0006; sun.shadow.normalBias = .03;
+const hemi = new T.HemisphereLight('#fff', '#888', .6); scene.add(sun, sun.target, hemi);
+// ---- timing helpers: C.line = start of a line, w('line','word',n) = moment that word is spoken
+const norm = s => s.toLowerCase().replace(/[^a-z0-9]/g, ''), C = {}, E = {}; for (const l of cap.lines) { C[l.key] = l.start; E[l.key] = l.end; }
+const w = (k, word, n = 0) => { const m = cap.lines.find(l => l.key === k).words.filter(x => norm(x.w) === norm(word)); if (!m[n]) throw Error(`no word ${word} in ${k}`); return m[n].s; };
+const S = (await import(`./scenes/${vid}.js`)).default({ scene, sun, hemi, cam, renderer: r, C, E, w, D: cap.duration });
+// ---- caption chunks
+const NUM = [[/^thirty-five dollar$/i, '$35'], [/^five hundred dollars\.?$/i, '$500.'], [/^three hundred million dollars\.?$/i, '$300 MILLION'], [/^forty-five percent\.?$/i, '45%.'], [/^a hundred and sixty thousand$/i, '160,000']];
+const chunks = []; for (const l of cap.lines) { let ws = l.words.map(x => ({ ...x })); for (const [re, to] of NUM) for (let n = 5; n >= 2; n--) for (let i = 0; i + n <= ws.length; i++) if (re.test(ws.slice(i, i + n).map(x => x.w).join(' '))) ws.splice(i, n, { w: to, s: ws[i].s, e: ws[i + n - 1].e });
+  let c = []; const push = () => { if (c.length) chunks.push({ ws: c, s: c[0].s }); c = []; }; for (const x of ws) { const len = c.reduce((a, b) => a + b.w.length + 1, 0) + x.w.length; if (c.length && (len > 17 || c.length > 3)) push(); c.push(x); if (/[.,?!:]$/.test(x.w)) push(); } push(); const last = chunks.at(-1); last.end = l.end + .15; }
+chunks.forEach((c, i) => c.end ??= chunks[i + 1].s);
+const out = document.createElement('canvas'); out.width = W; out.height = H; document.body.append(out); const x = out.getContext('2d');
+const mk = (a, b) => { const c = document.createElement('canvas'); c.width = a; c.height = b; return [c, c.getContext('2d')]; };
+const [sm, sx] = mk(W / 4, H / 4), [bl, bx] = mk(W / 8, H / 8), [ts, tx] = mk(W / 4, H / 4);
+const vig = x.createRadialGradient(W / 2, H * .46, H * .32, W / 2, H * .5, H * .68); vig.addColorStop(0, '#0000'); vig.addColorStop(1, S.vignette || '#0007');
+function captions(t) { const c = chunks.find(c => t >= c.s - .04 && t < c.end); if (!c || S.noCaptions?.(t)) return; let size = 88; const words = c.ws.map(a => a.w.replace(/[.,:]$/, '').toUpperCase()); x.textBaseline = 'middle'; x.textAlign = 'left';
+  const gap = () => size * .26, wid = () => words.map(s => x.measureText(s).width); do { x.font = `800 ${size}px ${FONT}`; size -= 2; } while (wid().reduce((a, b) => a + b, 0) + gap() * (words.length - 1) > 850); const ww = wid(), tot = ww.reduce((a, b) => a + b, 0) + gap() * (words.length - 1); const k = .86 + .14 * pop(t, c.s - .04, .16), y = S.capY || 1390;
+  x.save(); x.translate(W / 2 - 20, y); x.scale(k, k); let px = -tot / 2; x.lineJoin = 'round'; x.shadowColor = '#0008'; x.shadowBlur = 18; x.shadowOffsetY = 6; words.forEach((s, i) => { const on = t >= c.ws[i].s - .03 && (i === words.length - 1 || t < c.ws[i + 1].s - .03); x.strokeStyle = '#0b1230'; x.lineWidth = 20; x.strokeText(s, px, 0); x.fillStyle = on ? (S.accent || '#ffd84d') : '#fff'; x.fillText(s, px, 0); px += ww[i] + gap(); }); x.restore(); }
+/** big top title used for the hook and key facts */
+export function title(lines, t, a, b, o = {}) { if (t < a || t > b) return; const k = o.instant && t < a + .3 ? 1 : pop(t, a, .3) * (1 - prog(t, b - .15, .15)); if (k <= 0) return; x.save(); x.translate(W / 2 - 10, o.y || 330); x.scale(k, k); x.textAlign = 'center'; x.textBaseline = 'middle'; const sz = o.size || 92; const lh = sz * 1.24; lines.forEach((s, i) => { let z = sz; do { x.font = `800 ${z}px ${FONT}`; z -= 2; } while (x.measureText(s).width > 860); const m = x.measureText(s).width + 56, y = (i - (lines.length - 1) / 2) * lh; x.fillStyle = i === (o.hot ?? -1) ? (o.hotBg || '#ff4d5e') : (o.bg || '#fff'); x.beginPath(); x.roundRect(-m / 2, y - lh * .47, m, lh * .94, 20); x.fill(); x.fillStyle = i === (o.hot ?? -1) ? '#fff' : (o.fg || '#0b1230'); x.fillText(s, 0, y + sz * .04); }); x.restore(); }
+export const small = (s, t, a, b, y = 1440) => { const k = prog(t, a, .3) * (1 - prog(t, b - .3, .3)); if (k <= 0) return; x.save(); x.globalAlpha = k; x.font = `600 34px ${FONT}`; x.textAlign = 'center'; const m = x.measureText(s).width + 40; x.fillStyle = '#0b1230cc'; x.beginPath(); x.roundRect(W / 2 - 20 - m / 2, y - 28, m, 56, 14); x.fill(); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(s, W / 2 - 20, y + 2); x.restore(); };
+const v = (a, b, k) => a.map((n, i) => lerp(n, b[i], k));
+function camera(t) { let i = 0; while (i < S.shots.length - 1 && t >= S.shots[i + 1].at) i++; const s = S.shots[i], end = S.shots[i + 1]?.at ?? cap.duration, d = s.dur || end - s.at, k0 = clamp((t - s.at) / d), k = s.lin ? k0 : s.snap ? 1 - Math.pow(1 - k0, 4) : ease(k0); let p = v(s.p, s.p2 || s.p, k), l = v(s.l, s.l2 || s.l, k); if (s.orbit) { const a = s.orbit[0] + (s.orbit[1] - s.orbit[0]) * k, R = s.orbit[2]; p = [l[0] + Math.sin(a) * R, p[1], l[2] + Math.cos(a) * R]; }
+  soft = s.soft ?? 1; let sh = 0; for (const [a, m] of S.shakes || []) if (t >= a && t < a + .45) sh += m * Math.pow(1 - (t - a) / .45, 2); const n = (f, o) => Math.sin(t * f + o); cam.fov = 1.42 * lerp(s.fov || 30, s.fov2 || s.fov || 30, k); cam.setViewOffset(W, H, 0, H * (s.up ?? .075), W, H); cam.position.set(p[0] + n(.9, 0) * .03 + n(61, 1) * sh, p[1] + n(.7, 2) * .03 + n(73, 0) * sh, p[2]); cam.lookAt(...l);
+  const sr = s.sr || 11; sun.target.position.set(...l); sun.position.set(l[0] + S.sunDir[0], l[1] + S.sunDir[1], l[2] + S.sunDir[2]); const c = sun.shadow.camera; if (c.right !== sr) { c.left = c.bottom = -sr; c.right = c.top = sr; c.near = .5; c.far = 60; c.updateProjectionMatrix(); } }
+let soft = 1; window.frame = (t, png) => { S.update(t); camera(t); const p0 = performance.now(); r.render(scene, cam); if (window.PROF) { r.getContext().finish(); r.getContext().readPixels(0,0,1,1,6408,5121,new Uint8Array(4)); window.PROF.push(performance.now() - p0); } const g = r.domElement;
+  x.globalCompositeOperation = 'source-over'; x.drawImage(g, 0, 0); sx.drawImage(g, 0, 0, W / 4, H / 4);
+  tx.globalCompositeOperation = 'source-over'; tx.filter = 'blur(2.6px)'; tx.drawImage(sm, 0, 0); tx.filter = 'none'; tx.globalCompositeOperation = 'destination-in'; const m = tx.createLinearGradient(0, 0, 0, H / 4); m.addColorStop(0, '#000'); m.addColorStop(.24, '#0000'); m.addColorStop(.74, '#0000'); m.addColorStop(1, '#000'); tx.fillStyle = m; tx.fillRect(0, 0, W / 4, H / 4); x.imageSmoothingQuality = 'high'; x.globalAlpha = soft; x.drawImage(ts, 0, 0, W, H); x.globalAlpha = 1;
+  bx.filter = `brightness(${S.bloomCut || .46}) contrast(3.2) blur(3px)`; bx.drawImage(sm, 0, 0, W / 8, H / 8); x.globalCompositeOperation = 'lighter'; x.globalAlpha = S.bloom ?? .3; x.drawImage(bl, 0, 0, W, H); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.fillStyle = vig; x.fillRect(0, 0, W, H);
+  S.overlay?.(t, { title, small, x }); captions(t); return out.toDataURL(png ? 'image/png' : 'image/jpeg', .95).split(',')[1]; };
+window.info = { duration: cap.duration, sfx: S.sfx || [], cuts: S.shots.map(s => s.at) }; window.ready = 1;

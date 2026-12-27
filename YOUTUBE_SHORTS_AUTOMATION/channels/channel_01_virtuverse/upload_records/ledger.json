@@ -1,0 +1,14 @@
+[
+ {
+  "video": "V03",
+  "file": "V03_the-shop-nobody-could-enter.mp4",
+  "sha256": "fb0846eff532b2821d94cc4166db236265930ad4626a02c62aa1f075f4d934d5",
+  "state": "not uploaded",
+  "attempts": [
+   {
+    "at": "2026-12-27T17:59:13+00:00",
+    "error": "YouTube 429 rateLimitExceeded: the shared upload connector's daily video upload quota is used up. No video ID was returned."
+   }
+  ]
+ }
+]
