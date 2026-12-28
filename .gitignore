@@ -12,3 +12,12 @@ playwright-report
 .DS_Store
 e2e/.state
 e2e/.shots
+
+# YouTube Shorts production: generated or large files (delivered separately, not committed)
+YOUTUBE_SHORTS_AUTOMATION/**/node_modules/
+YOUTUBE_SHORTS_AUTOMATION/work/
+YOUTUBE_SHORTS_AUTOMATION/models/
+YOUTUBE_SHORTS_AUTOMATION/channels/*/final_videos/*.mp4
+YOUTUBE_SHORTS_AUTOMATION/channels/*/voiceovers/*.wav
+YOUTUBE_SHORTS_AUTOMATION/channels/*/music/*.wav
+YOUTUBE_SHORTS_AUTOMATION/channels/*/upload_records/*.private.json

@@ -1,0 +1,46 @@
+[
+ {
+  "video": "V03",
+  "file": "V03_the-shop-nobody-could-enter.mp4",
+  "sha256": "fb0846eff532b2821d94cc4166db236265930ad4626a02c62aa1f075f4d934d5",
+  "state": "uploaded",
+  "attempts": [
+   {
+    "at": "2026-12-27T17:59:13+00:00",
+    "error": "YouTube 429 rateLimitExceeded: the shared upload connector's daily video upload quota is used up. No video ID was returned."
+   }
+  ],
+  "youtube_id": "8_ckTOHAscM",
+  "url": "https://youtube.com/shorts/8_ckTOHAscM",
+  "privacy": "private",
+  "uploaded_at": "2026-12-28T08:29:59+00:00",
+  "verified_at": "2026-12-28T08:31:10+00:00",
+  "processing": "processed"
+ },
+ {
+  "video": "V01",
+  "file": "V01_the-35-dollar-bill.mp4",
+  "sha256": "2577bb6c0c545aa6b9d2aa9a84398b18880e6ea82a52b642c1392f521697b0a6",
+  "state": "uploaded",
+  "attempts": [],
+  "youtube_id": "TcPB2GSn9UE",
+  "url": "https://youtube.com/shorts/TcPB2GSn9UE",
+  "privacy": "private",
+  "uploaded_at": "2026-12-28T08:29:59+00:00",
+  "verified_at": "2026-12-28T08:31:10+00:00",
+  "processing": "processed"
+ },
+ {
+  "video": "V02",
+  "file": "V02_the-300-million-dollar-button.mp4",
+  "sha256": "14491ad2a4459254369e7e7b7b6203cd5f38f87c2781e8da6be709339d1c5137",
+  "state": "uploaded",
+  "attempts": [],
+  "youtube_id": "Qc8dxEDdMrY",
+  "url": "https://youtube.com/shorts/Qc8dxEDdMrY",
+  "privacy": "private",
+  "uploaded_at": "2026-12-28T08:29:59+00:00",
+  "verified_at": "2026-12-28T08:31:10+00:00",
+  "processing": "processed"
+ }
+]

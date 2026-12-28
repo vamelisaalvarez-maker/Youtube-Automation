@@ -1,0 +1,72 @@
+{
+ "video": "V02",
+ "file": "V02_the-300-million-dollar-button.mp4",
+ "sha256": "14491ad2a4459254369e7e7b7b6203cd5f38f87c2781e8da6be709339d1c5137",
+ "passed": true,
+ "checks": {
+  "size 1080x1920": {
+   "ok": true,
+   "value": "1080x1920"
+  },
+  "frame rate 30": {
+   "ok": true,
+   "value": "30/1"
+  },
+  "H.264 yuv420p": {
+   "ok": true,
+   "value": "h264 yuv420p"
+  },
+  "AAC 48 kHz stereo": {
+   "ok": true,
+   "value": "aac 48000 2ch"
+  },
+  "length 20-60 s": {
+   "ok": true,
+   "value": 43.7
+  },
+  "picture and sound same length": {
+   "ok": true,
+   "value": 0.0
+  },
+  "all frames present": {
+   "ok": true,
+   "value": 1311
+  },
+  "decodes without errors": {
+   "ok": true,
+   "value": ""
+  },
+  "no black frames": {
+   "ok": true,
+   "value": []
+  },
+  "no frozen picture": {
+   "ok": true,
+   "value": []
+  },
+  "no silent gaps": {
+   "ok": true,
+   "value": []
+  },
+  "loudness -14 LUFS (+/-1)": {
+   "ok": true,
+   "value": -14.0
+  },
+  "true peak under -1 dBTP": {
+   "ok": true,
+   "value": -1.4
+  },
+  "narration understood in the final mix": {
+   "ok": true,
+   "value": 0.933
+  },
+  "caption times in order": {
+   "ok": true,
+   "value": "138 words"
+  },
+  "file under 256 MB": {
+   "ok": true,
+   "value": "31.2 MB"
+  }
+ }
+}
