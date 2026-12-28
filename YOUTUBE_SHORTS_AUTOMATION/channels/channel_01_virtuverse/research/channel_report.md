@@ -9,7 +9,7 @@ Checked 27 December 2026. Page: https://www.youtube.com/@virtuversesolutions
 | Behind it | An agency selling websites, landing pages, promo videos and lead lists, mainly to US small businesses |
 | Country set on the channel | Philippines |
 | Public videos | None listed |
-| Subscribers, views, audience data | Not read: the YouTube connection had used up its daily allowance. There is no video history to analyse |
+| Subscribers, views, audience data | Read on 28 December 2026: the channel already holds other private uploads that have not been published. They have 0 views, so there are still no results to analyse |
 | Monetization | Not confirmed. A new channel with no public videos can't yet meet the entry rules |
 
 ## Direction

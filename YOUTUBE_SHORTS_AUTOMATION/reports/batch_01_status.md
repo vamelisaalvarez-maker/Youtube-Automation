@@ -1,15 +1,17 @@
-# Batch 1: status, 27 December 2026
+# Batch 1: status, 28 December 2026
 
-Three Shorts are finished. None is on YouTube yet, and nothing has been published.
+Three Shorts are finished. All three are on YouTube as private videos. Nothing has been published.
 
 | Video | Length | File check | YouTube | Your approval |
 | --- | --- | --- | --- | --- |
-| V01 Hotmail broke because nobody paid this | 42 s | See `qa_V01.json` | Not uploaded | Waiting |
-| V02 The button that cost a store $300 million | 44 s | See `qa_V02.json` | Not uploaded | Waiting |
-| V03 The shop nobody could enter | 41 s | See `qa_V03.json` | Not uploaded: YouTube refused it | Waiting |
+| V01 Hotmail broke because nobody paid this | 42 s | See `qa_V01.json` | Private, processed: `TcPB2GSn9UE` | Waiting |
+| V02 The button that cost a store $300 million | 44 s | See `qa_V02.json` | Private, processed: `Qc8dxEDdMrY` | Waiting |
+| V03 The shop nobody could enter | 41 s | See `qa_V03.json` | Private, processed: `8_ckTOHAscM` | Waiting |
 
 ## Upload
-On 27 December the connected YouTube tool had used up its daily upload limit, which it shares with other people. YouTube answered with error 429 for V03 and gave no video ID. V01 and V02 were not tried. The limit resets at 08:00 UTC each day (4 pm in the Philippines).
+All three were uploaded on 28 December 2026. YouTube returned a video ID for each, and a second look confirmed the right channel, private, and fully processed. A first try on 27 December was refused because the shared upload tool had reached its daily limit.
+
+**Dates:** the channel already has other uploads with publish dates set. The 30-day calendar was written before that was known, so fit these three around those dates instead of adding a second video on the same day.
 
 ## Why these three
 | Video | Case for it | Risk |
@@ -28,4 +30,4 @@ V03 is the most original, so it is the best one to publish first.
 - [ ] Publish one at a time, then add the 24-hour, 7-day and 28-day numbers to `analytics/snapshots.csv`.
 
 ## Not checked
-How the videos look inside the YouTube app, and YouTube's own copyright check. Both need an upload.
+How the videos look inside the YouTube app, and the result of YouTube's copyright check. Both can be seen in YouTube Studio.
